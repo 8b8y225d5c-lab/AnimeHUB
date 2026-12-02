@@ -75,6 +75,7 @@ function group(results) {
       key, sid: r.shikimori_id || md.shikimori_id || null,
       title: md.anime_title || md.title || r.title,
       poster: md.poster_url || md.anime_poster_url || "",
+      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind, status: md.anime_status,
       rating: md.shikimori_rating || md.kinopoisk_rating || "",
       genres: md.anime_genres || md.genres || [],
       year: r.year, quality: r.quality, description: md.anime_description || md.description || "",
@@ -92,7 +93,7 @@ const wrap = (fn) => async (req, res) => {
 app.get("/api/kodik/list", wrap(async (q) => {
   const d = await kodik("list", {
     types: "anime,anime-serial", sort: q.sort || "shikimori_rating", order: "desc",
-    limit: Math.min(+q.limit || 24, 100), year: q.year, anime_genres: q.genre, camrip: "false",
+    limit: Math.min(+q.limit || 24, 100), year: q.year, anime_genres: q.genre, anime_status: q.status, camrip: "false",
   });
   return group(d.results);
 }));
@@ -113,12 +114,12 @@ const verify = () => [["google-site-verification", process.env.GOOGLE_VERIFICATI
   .filter((x) => x[1]).map(([n, v]) => `<meta name="${n}" content="${e(v)}">`).join("");
 function page(req, { title, desc, path: p, img, ld, noscript }) {
   const S = site(req), r = (k, v) => (t) => t.split(k).join(v);
-  return [r("{{TITLE}}", e(title)), r("{{DESC}}", e(desc)), r("{{CANON}}", e(S + p)), r("{{OGIMG}}", e(img || S + "/assets/hero.jpg")),
+  return [r("{{TITLE}}", e(title)), r("{{DESC}}", e(desc)), r("{{CANON}}", e(S + p)), r("{{OGIMG}}", e(img || S + "/assets/og.png")),
     r("{{VERIFY}}", verify()), r("{{JSONLD}}", JSON.stringify(ld).replace(/</g, "\\u003c")), r("{{NOSCRIPT}}", noscript || "")]
     .reduce((t, f) => f(t), TPL);
 }
-const HOME_TITLE = "ANIMEHUB — смотреть аниме онлайн бесплатно в хорошем качестве";
-const HOME_DESC = "ANIMEHUB — аниме онлайн бесплатно: сериалы и фильмы с русской озвучкой и субтитрами, топ аниме, новые серии каждый день.";
+const HOME_TITLE = "NoiseAnime — смотреть аниме онлайн бесплатно в хорошем качестве";
+const HOME_DESC = "NoiseAnime — аниме онлайн бесплатно: сериалы и фильмы с русской озвучкой и субтитрами, топ аниме, новые серии каждый день.";
 const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
 const LIST = { types: "anime,anime-serial", order: "desc", camrip: "false" };
 
@@ -128,21 +129,21 @@ app.get("/", async (req, res) => {
   const S = site(req);
   res.type("html").send(page(req, {
     title: HOME_TITLE, desc: HOME_DESC, path: "/",
-    ld: { "@context": "https://schema.org", "@type": "WebSite", name: "ANIMEHUB", url: S + "/",
+    ld: { "@context": "https://schema.org", "@type": "WebSite", name: "NoiseAnime", url: S + "/",
       potentialAction: { "@type": "SearchAction", target: S + "/?q={search_term_string}", "query-input": "required name=search_term_string" } },
-    noscript: `<h1>ANIMEHUB — аниме онлайн</h1><p>${e(HOME_DESC)}</p><ul>${list.map((x) => `<li><a href="/anime/${e(x.sid)}">${e(x.title)}</a></li>`).join("")}</ul>`,
+    noscript: `<h1>NoiseAnime — аниме онлайн</h1><p>${e(HOME_DESC)}</p><ul>${list.map((x) => `<li><a href="/anime/${e(x.sid)}">${e(x.title)}</a></li>`).join("")}</ul>`,
   }));
 });
 
 app.get("/anime/:sid(\\d+)", async (req, res) => {
   let x = null;
   try { x = group((await kodik("search", { ...LIST, shikimori_id: req.params.sid, limit: 50 })).results)[0]; } catch {}
-  if (!x) return res.status(404).type("html").send(page(req, { title: "Аниме не найдено — ANIMEHUB", desc: HOME_DESC, path: "/", ld: { "@context": "https://schema.org", "@type": "WebSite", name: "ANIMEHUB" }, noscript: '<h1>Аниме не найдено</h1><a href="/">На главную</a>' }));
+  if (!x) return res.status(404).type("html").send(page(req, { title: "Аниме не найдено — NoiseAnime", desc: HOME_DESC, path: "/", ld: { "@context": "https://schema.org", "@type": "WebSite", name: "NoiseAnime" }, noscript: '<h1>Аниме не найдено</h1><a href="/">На главную</a>' }));
   const g = (x.genres || []).slice(0, 4).join(", ");
   const desc = clip(`Смотреть ${x.title} онлайн бесплатно${x.year ? " (" + x.year + ")" : ""}${g ? ". Жанры: " + g : ""}. ${x.description}`, 160);
   const S = site(req), url = `${S}/anime/${x.sid}`;
   res.type("html").send(page(req, {
-    title: `${x.title} — смотреть аниме онлайн | ANIMEHUB`, desc, path: `/anime/${x.sid}`, img: x.poster,
+    title: `${x.title} — смотреть аниме онлайн | NoiseAnime`, desc, path: `/anime/${x.sid}`, img: x.poster,
     ld: { "@context": "https://schema.org", "@type": "TVSeries", name: x.title, url, image: x.poster || undefined,
       description: clip(x.description, 300) || undefined, genre: x.genres?.length ? x.genres : undefined, datePublished: x.year ? String(x.year) : undefined },
     noscript: `<article><h1>${e(x.title)}</h1>${x.poster ? `<img src="${e(x.poster)}" alt="${e(x.title)}" width="200">` : ""}<p>${e(clip(x.description, 600))}</p><p>${e(g)}</p><a href="/">На главную</a></article>`,
@@ -166,7 +167,53 @@ app.get("/sitemap.xml", async (req, res) => {
   }
   res.type("application/xml").send(sm.xml);
 });
+
+// ================= Расписание и таймеры серий (AniList; id Shikimori = id MyAnimeList) =================
+const memo = new Map();
+async function cached(key, ttl, fn) {
+  const h = memo.get(key);
+  if (h && Date.now() - h.t < ttl) return h.v;
+  const v = await fn();
+  memo.set(key, { t: Date.now(), v });
+  if (memo.size > 500) memo.delete(memo.keys().next().value);
+  return v;
+}
+async function anilist(query, variables) {
+  const r = await fetch("https://graphql.anilist.co", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(9000),
+  });
+  const d = await r.json();
+  if (d.errors) throw new Error(d.errors[0].message);
+  return d.data;
+}
+app.get("/api/next", wrap(async (q) => {
+  const id = parseInt(q.sid, 10);
+  if (!id) return [];
+  const n = await cached("next" + id, 30 * 60e3, async () => {
+    try {
+      const d = await anilist("query($id:Int){Media(idMal:$id,type:ANIME){episodes nextAiringEpisode{airingAt episode}}}", { id });
+      const m = d.Media;
+      return m?.nextAiringEpisode ? { at: m.nextAiringEpisode.airingAt * 1000, episode: m.nextAiringEpisode.episode, total: m.episodes || null } : null;
+    } catch { return null; }
+  });
+  return n ? [n] : [];
+}));
+app.get("/api/schedule", wrap(() => cached("schedule", 30 * 60e3, async () => {
+  const d = await anilist("query{Page(perPage:24){media(type:ANIME,status:RELEASING,sort:POPULARITY_DESC,isAdult:false,format_in:[TV,ONA]){idMal episodes nextAiringEpisode{airingAt episode}}}}");
+  const list = d.Page.media.filter((m) => m.idMal && m.nextAiringEpisode);
+  const out = [];
+  await Promise.all(list.map(async (m) => {
+    try {
+      const r = await cached("sid" + m.idMal, 6 * 3600e3, async () =>
+        group((await kodik("search", { types: "anime,anime-serial", shikimori_id: m.idMal, limit: 5 })).results)[0]);
+      if (r) out.push({ sid: r.sid || String(m.idMal), title: r.title, poster: r.poster, rating: r.rating, genres: r.genres,
+        episode: m.nextAiringEpisode.episode, total: m.episodes || null, at: m.nextAiringEpisode.airingAt * 1000 });
+    } catch {}
+  }));
+  return out.sort((a, b) => a.at - b.at);
+})));
 app.get("/index.html", (req, res) => res.redirect(301, "/"));
 
 app.use(express.static(PUB, { index: false, maxAge: "7d" }));
-app.listen(PORT, () => { console.log("AnimeHub: http://localhost:" + PORT); if (!TOKEN) findToken(); });
+app.listen(PORT, () => { console.log("NoiseAnime: http://localhost:" + PORT); if (!TOKEN) findToken(); });

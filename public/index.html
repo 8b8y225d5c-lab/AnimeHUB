@@ -21,6 +21,8 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{-webkit-tap-highlight-color:transparent}
+.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.i.f{fill:currentColor}
+.nl{display:inline-flex;align-items:center;gap:8px}.dp .nl{display:flex;gap:12px;padding:12px}.ib .i{width:22px;height:22px}.lnk{display:inline-flex;align-items:center;gap:6px}.bn .i{width:24px;height:24px}.btn .i{width:1.1em;height:1.1em}.tag{display:inline-flex;align-items:center;gap:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .container{max-width:1320px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -98,21 +100,39 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="2"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="2"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.500 14.500A2.500 2.500 0 0 0 11 12c0-1.380-.5-2-1-3-1.070-2.140-.22-4.050 2-6 .5 2.500 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.150.43-2.290 1-3a2.500 2.500 0 0 0 2.500 2.500z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="16.500" rx="2.500"/><path d="M16 2.500v4M8 2.500v4M3 10h18"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 21l1.800-5A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</defs></svg>
 <noscript>{{NOSCRIPT}}</noscript>
 <header class="top"><div class="container">
   <a class="brand" href="/" id="brand"><img src="/assets/logo.png" alt="NoiseAnime" width="42" height="42"><span>Noise<b>Anime</b></span></a>
   <nav class="nav" aria-label="Разделы">
-    <button class="nl active" data-v="home">Главная</button><button class="nl" data-v="catalog">Каталог</button><button class="nl" data-v="top">Топ аниме</button><button class="nl" data-v="schedule">Расписание</button><button class="nl" data-v="season">Сезон</button><button class="nl" data-v="fav">Избранное</button><button class="nl" data-v="hist">История</button>
+    <button class="nl active" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button class="nl" data-v="season"><svg class="i"><use href="#i-cal"/></svg>Сезон</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button class="nl" data-v="hist"><svg class="i"><use href="#i-hist"/></svg>История</button>
   </nav>
-  <div class="sw"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="q" class="search" placeholder="Поиск аниме…" enterkeyhint="search" autocomplete="off"></div>
-  <a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener">✈ <span>@Noise288</span></a>
-  <button class="ib" id="theme" aria-label="Сменить тему">🌙</button>
+  <div class="sw"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Поиск аниме…" enterkeyhint="search" autocomplete="off"></div>
+  <a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> <span>@Noise288</span></a>
+  <button class="ib" id="theme" aria-label="Сменить тему"><svg class="i"><use href="#i-moon"/></svg></button>
 </div></header>
 
 <div class="drawer" id="drawer"><div class="dov" id="dov"></div><div class="dp">
-  <a class="btn tg" style="width:100%" href="https://t.me/Noise288" target="_blank" rel="noopener">✈ Telegram основателя — @Noise288</a>
+  <a class="btn tg" style="width:100%" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> Telegram основателя — @Noise288</a>
   <h4>Разделы</h4>
-  <button class="nl" data-v="home">Главная</button><button class="nl" data-v="catalog">Каталог</button><button class="nl" data-v="top">Топ аниме</button><button class="nl" data-v="schedule">Расписание выхода серий</button><button class="nl" data-v="season">Сезон</button><button class="nl" data-v="fav">Избранное</button><button class="nl" data-v="hist">История</button><button class="nl" data-v="comments">Связь и комментарии</button>
+  <button class="nl" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание выхода серий</button><button class="nl" data-v="season"><svg class="i"><use href="#i-cal"/></svg>Сезон</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button class="nl" data-v="hist"><svg class="i"><use href="#i-hist"/></svg>История</button><button class="nl" data-v="comments"><svg class="i"><use href="#i-chat"/></svg>Связь и комментарии</button>
   <h4>Жанры</h4><div class="chips" id="dgenres"></div>
 </div></div>
 
@@ -122,7 +142,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
   <section class="hero" id="hero">
     <img class="hbg" id="hbg" src="/assets/hero.jpg" alt=""><div class="hshade"></div>
     <div class="hbody"><span class="tag" id="htag">NoiseAnime</span><div class="hh" id="hh">Смотри любимое аниме онлайн</div><div class="hmeta" id="hm"></div><div class="chips" id="hc"></div><p class="hdesc" id="hd">В лучшем качестве, с русской озвучкой и новыми сериями каждый день.</p>
-    <div class="hbtns"><button class="btn p" id="hw">▶ Смотреть</button><button class="btn g" id="hi">Подробнее</button></div></div>
+    <div class="hbtns"><button class="btn p" id="hw"><svg class="i"><use href="#i-play"/></svg> Смотреть</button><button class="btn g" id="hi">Подробнее</button></div></div>
     <div class="hthumbs" id="ht"></div>
   </section>
   <div id="rows"></div>
@@ -135,26 +155,26 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 </div></div>
 
 <div id="detail" class="panel"><div class="container">
-  <button class="btn" id="back" style="margin-top:18px">← Назад</button>
+  <button class="btn" id="back" style="margin-top:18px"><svg class="i"><use href="#i-back"/></svg> Назад</button>
   <div class="dhead"><img id="dposter" alt=""><div><h1 id="dtitle"></h1><div id="dmeta" class="chips"></div><div id="dgen" class="chips" style="margin-top:8px"></div><p id="ddesc"></p>
-    <div class="hbtns"><button class="btn p" id="dwatch">▶ Смотреть</button><button class="btn" id="favbtn">☆ В избранное</button></div><div class="timer" id="timer"></div></div></div>
+    <div class="hbtns"><button class="btn p" id="dwatch"><svg class="i"><use href="#i-play"/></svg> Смотреть</button><button class="btn" id="favbtn"><svg class="i"><use href="#i-star"/></svg> В избранное</button></div><div class="timer" id="timer"></div></div></div>
   <div class="player" id="player"></div><div id="translations" class="chips"></div><h3 id="epLabel" style="margin:18px 0 0">Серии</h3><div id="episodes" class="eps"></div>
 </div></div>
 
 <div id="comments" class="panel"><div class="container"><div class="sh" style="margin-top:22px"><h2>Связь и комментарии</h2></div>
-  <p class="muted">Вопросы, баги, пожелания и жалобы правообладателей — пиши основателю в Telegram.</p><a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener">✈ @Noise288</a></div></div>
+  <p class="muted">Вопросы, баги, пожелания и жалобы правообладателей — пиши основателю в Telegram.</p><a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> @Noise288</a></div></div>
 </main>
 
 <footer><div class="container">
   <div class="fg">
     <div><div class="brand" style="margin-bottom:10px"><img src="/assets/logo.png" alt="" width="42" height="42"><span>Noise<b>Anime</b></span></div><div class="muted">Смотри аниме онлайн бесплатно в хорошем качестве с русской озвучкой и субтитрами.</div></div>
     <div><h4>Навигация</h4><button class="fl" data-v="home">Главная</button><button class="fl" data-v="catalog">Каталог</button><button class="fl" data-v="top">Топ аниме</button><button class="fl" data-v="schedule">Расписание</button></div>
-    <div><h4>Связь</h4><a href="https://t.me/Noise288" target="_blank" rel="noopener">✈ Telegram основателя — @Noise288</a><a href="https://t.me/Noise288" target="_blank" rel="noopener">Правообладателям</a></div>
+    <div><h4>Связь</h4><a href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> Telegram основателя — @Noise288</a><a href="https://t.me/Noise288" target="_blank" rel="noopener">Правообладателям</a></div>
   </div>
   <div class="fine">NoiseAnime не хранит видеоматериалы на собственных серверах. Весь контент предоставляется сторонними плеерами для ознакомительного просмотра. Если вы правообладатель — напишите нам в Telegram, и материал будет удалён.<br>© <span id="yr"></span> NoiseAnime. Сделано с ♥ для фанатов аниме.</div>
 </div></footer>
 
-<nav class="bn" aria-label="Меню"><button data-v="home"><i>🏠</i>Главная</button><button data-v="catalog"><i>🗂</i>Каталог</button><button data-v="schedule"><i>⏰</i>Расписание</button><button data-v="fav"><i>⭐</i>Избранное</button><button id="bmenu"><i>☰</i>Меню</button></nav>
+<nav class="bn" aria-label="Меню"><button data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button id="bmenu"><svg class="i"><use href="#i-menu"/></svg>Меню</button></nav>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -181,13 +201,13 @@ c.innerHTML=`<img loading="lazy" src="${esc(x.poster)}" alt=""><div><div class="
 c.onclick=()=>openAnime({sid:x.sid,key:String(x.sid),title:x.title,poster:x.poster});return c};
 function fill(el,items,mk){el.innerHTML="";(items||[]).forEach(x=>el.appendChild(mk(x)))}
 const skel=n=>'<div class="skel"></div>'.repeat(n);
-const row=(id,t,more)=>`<section class="sec" id="${id}"><div class="sh"><h2>${t}</h2>${more?`<button class="lnk" data-v="${more}">Смотреть все →</button>`:""}</div><div class="scroller" id="${id}-c">${skel(7)}</div></section>`;
+const row=(id,t,more)=>`<section class="sec" id="${id}"><div class="sh"><h2>${t}</h2>${more?`<button class="lnk" data-v="${more}">Смотреть все ${`<svg class="i"><use href="#i-arr"/></svg>`}</button>`:""}</div><div class="scroller" id="${id}-c">${skel(7)}</div></section>`;
 
 // ---------- баннер
 function setHero(i){if(!slides.length)return;hi=(i+slides.length)%slides.length;const s=slides[hi],bg=$("#hbg");bg.style.opacity=0;
 setTimeout(()=>{bg.src=s.shot||s.poster||"/assets/hero.jpg";bg.style.opacity=1},180);
 if(s.welcome){$("#htag").textContent="NoiseAnime";$("#hh").textContent="Смотри любимое аниме онлайн";$("#hm").innerHTML="";$("#hc").innerHTML="";$("#hd").textContent="В лучшем качестве, с русской озвучкой и новыми сериями каждый день.";$("#hw").onclick=$("#hi").onclick=()=>go("catalog");return}
-$("#htag").textContent=`🔥 В тренде · ${hi+1} из ${slides.length}`;$("#hh").textContent=s.title;
+$("#htag").innerHTML=`<svg class="i"><use href="#i-flame"/></svg> В тренде · ${hi+1} из ${slides.length}`;$("#hh").textContent=s.title;
 $("#hm").innerHTML=[s.rating?`<span class="r">★ ${esc(s.rating)}</span>`:"",s.year,KIND[s.kind],s.status==="ongoing"?"Онгоинг":"",s.variants?.length>1?s.variants.length+" озвучек":""].filter(Boolean).map(v=>v.startsWith("<")?v:`<span>${esc(v)}</span>`).join("");
 $("#hc").innerHTML=(s.genres||[]).slice(0,4).map(g=>`<span class="chip">${esc(g)}</span>`).join("");$("#hd").textContent=s.description||"";
 $("#hw").onclick=$("#hi").onclick=()=>openAnime(s);$$("#ht img").forEach((im,k)=>im.classList.toggle("on",k===hi))}
@@ -214,7 +234,7 @@ if(v==="home"){show(["#home"]);scrollTo(0,0);loadHome(my);return}
 show(["#list"]);scrollTo(0,0);$("#fb").style.display=v==="catalog"?"flex":"none";
 const T={catalog:g||"Каталог аниме",top:"Топ аниме по рейтингу",season:"Сезон "+Y,schedule:"Расписание выхода серий",fav:"Избранное",hist:"История просмотров"};
 $("#lt").textContent=T[v];grid.className=v==="schedule"?"sgrid":"grid";
-if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто — открой аниме и нажми «☆ В избранное»":"Ты ещё ничего не смотрел"}</div>`;return}
+if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто — открой аниме и нажми «В избранное»":"Ты ещё ничего не смотрел"}</div>`;return}
 grid.innerHTML=skel(12).replace(/class="skel"/g,'class="skel" style="flex:none"');
 const P={catalog:`kodik/list?sort=${sort}&limit=60${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=60`,schedule:"schedule"};
 try{const items=await api(P[v]);if(my!==req)return;if(!items.length)grid.innerHTML='<div class="empty">Ничего не найдено</div>';else fill(grid,items,v==="schedule"?sch:card)}
@@ -226,7 +246,7 @@ q.addEventListener("keydown",e=>{if(e.key==="Enter"){search();q.blur()}});
 // ---------- карточка аниме
 const slim=x=>({key:x.key,sid:x.sid,title:x.title,poster:x.poster,rating:x.rating,genres:x.genres,year:x.year,kind:x.kind,status:x.status});
 const inFav=x=>LS("fav",[]).some(f=>f.key===x.key);
-function favUI(){const on=inFav(current);$("#favbtn").textContent=on?"★ В избранном":"☆ В избранное";$("#favbtn").classList.toggle("on",on)}
+function favUI(){const on=inFav(current);$("#favbtn").innerHTML=`<svg class="i${on?" f":""}"><use href="#i-star"/></svg> ${on?"В избранном":"В избранное"}`;$("#favbtn").classList.toggle("on",on)}
 $("#favbtn").onclick=()=>{let f=LS("fav",[]);f=inFav(current)?f.filter(x=>x.key!==current.key):[slim(current),...f];SV("fav",f);favUI()};
 $("#back").onclick=()=>go(view,genre);$("#dwatch").onclick=()=>$("#player").scrollIntoView({behavior:"smooth",block:"center"});
 async function openAnime(x){if(x.fallback)return go("catalog");clearInterval(htimer);closeDrawer();show(["#detail"]);scrollTo(0,0);current=x;
@@ -241,7 +261,7 @@ $("#dmeta").innerHTML=[x.rating&&"★ "+x.rating,x.year,KIND[x.kind],x.status===
 $("#dgen").innerHTML=(x.genres||[]).map(g=>`<button class="chip" data-gg="${esc(g)}">${esc(g)}</button>`).join("");$$("#dgen [data-gg]").forEach(b=>b.onclick=()=>go("catalog",b.dataset.gg));
 $("#ddesc").textContent=x.description||"";favUI();
 const h=LS("hist",[]).filter(i=>i.key!==x.key);SV("hist",[slim(x),...h].slice(0,40));drawVariants();
-if(sid)api("next?sid="+sid).then(r=>{const n=r[0];if(!n||!current||current.sid!==sid)return;const t=$("#timer");t.style.display="block";t.innerHTML=`⏰ Серия ${n.episode}${n.total?" из "+n.total:""} выйдет через <span class="cd" data-at="${n.at}">${cd(n.at)}</span><div class="muted" style="font-weight:500;font-size:13px;margin-top:6px">${esc(new Date(n.at).toLocaleString("ru",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))} (ваше время)</div>`}).catch(()=>{})}
+if(sid)api("next?sid="+sid).then(r=>{const n=r[0];if(!n||!current||current.sid!==sid)return;const t=$("#timer");t.style.display="block";t.innerHTML=`<svg class="i"><use href="#i-clock"/></svg> Серия ${n.episode}${n.total?" из "+n.total:""} выйдет через <span class="cd" data-at="${n.at}">${cd(n.at)}</span><div class="muted" style="font-weight:500;font-size:13px;margin-top:6px">${esc(new Date(n.at).toLocaleString("ru",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))} (ваше время)</div>`}).catch(()=>{})}
 function eps(v){const s=v?.seasons;if(!s)return null;const k=Object.keys(s).sort((a,b)=>+a-+b).pop(),e=s[k]?.episodes;return e&&Object.keys(e).length?e:null}
 function drawVariants(){const vs=current.variants||[],tr=$("#translations");tr.innerHTML="";
 if(vs.length>1)vs.forEach((v,i)=>{const b=document.createElement("button");b.className="chip"+(i===variant?" active":"");b.textContent=v.title;b.onclick=()=>{variant=i;drawVariants()};tr.appendChild(b)});
@@ -258,7 +278,7 @@ for(let y=Y+1;y>=2000;y--)$("#ys").insertAdjacentHTML("beforeend",`<option>${y}<
 $("#ss").onchange=e=>{sort=e.target.value;go("catalog",genre)};$("#ys").onchange=e=>{year=e.target.value;go("catalog",genre)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b&&!b.dataset.g)go(b.dataset.v)});
 $("#brand").onclick=e=>{e.preventDefault();go("home")};$("#bmenu").onclick=()=>$("#drawer").classList.add("open");$("#dov").onclick=closeDrawer;
-const applyTheme=t=>{document.documentElement.dataset.theme=t;$("#theme").textContent=t==="light"?"☀️":"🌙";document.querySelector("meta[name=theme-color]").content=t==="light"?"#f3f3f9":"#0b0b12"};
+const applyTheme=t=>{document.documentElement.dataset.theme=t;$("#theme").innerHTML=`<svg class="i"><use href="#i-${t==="light"?"sun":"moon"}"/></svg>`;document.querySelector("meta[name=theme-color]").content=t==="light"?"#f3f3f9":"#0b0b12"};
 applyTheme(document.documentElement.dataset.theme||"dark");
 $("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"?"dark":"light";applyTheme(t);SV("theme",t)};
 

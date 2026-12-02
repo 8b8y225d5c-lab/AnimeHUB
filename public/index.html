@@ -14,6 +14,18 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {{VERIFY}}
 <script type="application/ld+json">{{JSONLD}}</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114838588', 'ym');
+
+    ym(114838588, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("theme"))||"dark"}catch(e){}</script>
 <style>
 :root{--bg:#0b0b12;--bg2:#10101a;--card:#161622;--card2:#1f1f30;--line:#27273b;--text:#f4f3f8;--muted:#9b9bb0;--acc:#8b4dff;--acc2:#b48aff;--sh:0 10px 28px #0006}
@@ -23,6 +35,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,"Segoe
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{-webkit-tap-highlight-color:transparent}
 .i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.i.f{fill:currentColor}
 .nl{display:inline-flex;align-items:center;gap:8px}.dp .nl{display:flex;gap:12px;padding:12px}.ib .i{width:22px;height:22px}.lnk{display:inline-flex;align-items:center;gap:6px}.bn .i{width:24px;height:24px}.btn .i{width:1.1em;height:1.1em}.tag{display:inline-flex;align-items:center;gap:6px}
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.orbs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(circle,#7b3df033,transparent 65%)}
+.orbs i:nth-child(1){left:-12vmax;top:6vh}.orbs i:nth-child(2){right:-14vmax;bottom:-12vmax;background:radial-gradient(circle,#2d7bff22,transparent 65%)}
+.dhead{perspective:900px}@keyframes pl{50%{box-shadow:0 0 0 6px #8b4dff33}}.cd{animation:pl 1.8s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .container{max-width:1320px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -119,6 +135,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
 </defs></svg>
 <noscript>{{NOSCRIPT}}</noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/114838588" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<div class="orbs" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="container">
   <a class="brand" href="/" id="brand"><img src="/assets/logo.png" alt="NoiseAnime" width="42" height="42"><span>Noise<b>Anime</b></span></a>
   <nav class="nav" aria-label="Разделы">
@@ -150,15 +168,15 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 
 <div id="list" class="panel"><div class="container">
   <div class="sh" style="margin-top:22px"><h2 id="lt">Каталог</h2></div>
-  <div class="fbar" id="fb"><select class="sel" id="ss"><option value="shikimori_rating">По рейтингу</option><option value="updated_at">Недавно обновлены</option><option value="year">По году выхода</option></select><select class="sel" id="ys"><option value="">Все годы</option></select><div class="scroller" id="gc"></div></div>
-  <div id="grid" class="grid"></div>
+  <div class="fbar" id="fb"><select class="sel" id="ss"><option value="shikimori_rating">По рейтингу</option><option value="updated_at">Недавно обновлены</option><option value="year">По году выхода</option></select><select class="sel" id="ys"><option value="">Все годы</option></select><select class="sel" id="ks"><option value="">Все типы</option><option value="tv,tv13,tv24,tv48">Сериалы</option><option value="movie">Фильмы</option><option value="ova">OVA</option><option value="ona">ONA</option><option value="special">Спешлы</option></select><select class="sel" id="st"><option value="">Любой статус</option><option value="ongoing">Онгоинги</option><option value="released">Вышедшие</option><option value="anons">Анонсы</option></select><div class="scroller" id="gc"></div></div>
+  <div id="grid" class="grid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="more" style="display:none">Показать ещё</button></div>
 </div></div>
 
 <div id="detail" class="panel"><div class="container">
   <button class="btn" id="back" style="margin-top:18px"><svg class="i"><use href="#i-back"/></svg> Назад</button>
   <div class="dhead"><img id="dposter" alt=""><div><h1 id="dtitle"></h1><div id="dmeta" class="chips"></div><div id="dgen" class="chips" style="margin-top:8px"></div><p id="ddesc"></p>
     <div class="hbtns"><button class="btn p" id="dwatch"><svg class="i"><use href="#i-play"/></svg> Смотреть</button><button class="btn" id="favbtn"><svg class="i"><use href="#i-star"/></svg> В избранное</button></div><div class="timer" id="timer"></div></div></div>
-  <div class="player" id="player"></div><div id="translations" class="chips"></div><h3 id="epLabel" style="margin:18px 0 0">Серии</h3><div id="episodes" class="eps"></div>
+  <div id="srcTabs" class="chips" style="margin-top:18px"></div><div class="player" id="player" style="margin-top:10px"></div><div id="kod"><div id="translations" class="chips"></div><h3 id="epLabel" style="margin:18px 0 0">Серии</h3><div id="episodes" class="eps"></div></div><div id="al" style="display:none"><div id="alSeasons" class="chips" style="margin-top:14px"></div><div id="alTr" class="chips" style="margin-top:10px"></div><h3 style="margin:18px 0 0">Серии</h3><div id="alEps" class="eps"></div></div>
 </div></div>
 
 <div id="comments" class="panel"><div class="container"><div class="sh" style="margin-top:22px"><h2>Связь и комментарии</h2></div>
@@ -176,6 +194,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 
 <nav class="bn" aria-label="Меню"><button data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button id="bmenu"><svg class="i"><use href="#i-menu"/></svg>Меню</button></nav>
 
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -184,13 +203,31 @@ const DEFTITLE=document.title,DEFDESC=document.querySelector('meta[name=descript
 const GENRES=["Экшен","Приключения","Сёнен","Фэнтези","Комедия","Романтика","Драма","Фантастика","Психологическое","Триллер","Повседневность","Сверхъестественное","Спорт","Школа","Музыка","Исторический","Военное","Боевые искусства","Самураи"];
 const KIND={tv:"Сериал",tv13:"Сериал",tv24:"Сериал",tv48:"Сериал",movie:"Фильм",ova:"OVA",ona:"ONA",special:"Спешл",music:"Клип"};
 const Y=new Date().getFullYear(),q=$("#q"),grid=$("#grid");
-let view="home",genre="",sort="shikimori_rating",year="",current=null,variant=0,slides=[],hi=0,htimer,req=0;
+let view="home",genre="",sort="shikimori_rating",year="",kind="",status="",lp={path:"",next:null,keys:new Set()},current=null,variant=0,slides=[],hi=0,htimer,req=0;
 const FB=[["Поднятие уровня в одиночку","9.2","Экшен"],["Ванпанчмен","9.0","Экшен"],["Дандадан","8.8","Экшен"],["Магическая битва","8.7","Экшен"],["Наруто","8.6","Экшен"],["Атака титанов","8.5","Экшен"]].map((a,i)=>({title:a[0],rating:a[1],genres:[a[2]],poster:`/assets/p${i+1}.jpg`,fallback:true}));
-const api=async p=>{const r=await fetch("/api/"+p),d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw Error(d.error||"Ошибка сервера");return d.results||[]};
+const apiFull=async p=>{const r=await fetch("/api/"+p),d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw Error(d.error||"Ошибка сервера");return d};
+const api=p=>apiFull(p).then(d=>d.results||[]);
 const pad=n=>String(n).padStart(2,"0");
 function cd(at){let s=Math.floor((at-Date.now())/1000);if(s<=0)return"Уже вышла";const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s%=60;return(d?d+"д ":"")+pad(h)+":"+pad(m)+":"+pad(s)}
 setInterval(()=>$$("[data-at]").forEach(e=>e.textContent=cd(+e.dataset.at)),1000);
 $("#yr").textContent=Y;
+
+// ---------- анимации (Anime.js)
+let hitN=0;function hit(u){if(!window.ym||hitN++===0)return;ym(114838588,"hit",u,{title:document.title})}
+const A=window.anime,motion=!!A&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const IO=motion&&"IntersectionObserver" in window?new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).map(e=>e.target);if(!v.length)return;v.forEach(t=>IO.unobserve(t));
+A({targets:v,opacity:[0,1],translateY:[22,0],scale:[.96,1],delay:A.stagger(45),duration:520,easing:"easeOutCubic"})},{rootMargin:"0px 0px -30px 0px"}):null;
+function reveal(list){if(!IO)return;list.forEach(e=>{e.style.opacity=0;IO.observe(e)})}
+function heroIn(){if(!motion)return;A.remove("#hh,#hm,#hc,#hd,.hbtns,#hbg");A({targets:"#hh,#hm,#hc,#hd,.hbtns",translateY:[24,0],opacity:[0,1],delay:A.stagger(90),duration:650,easing:"easeOutCubic"});A({targets:"#hbg",scale:[1.12,1],duration:7000,easing:"linear"})}
+function pageIn(id){if(!motion||!id)return;A({targets:id+" > .container",opacity:[0,1],translateY:[14,0],duration:450,easing:"easeOutQuad"});
+if(id==="#detail"){A({targets:"#dposter",rotateY:[-35,0],opacity:[0,1],duration:700,easing:"easeOutCubic"});A({targets:"#dtitle,#dmeta,#dgen,#ddesc,.dhead .hbtns",translateY:[18,0],opacity:[0,1],delay:A.stagger(80,{start:150}),duration:550,easing:"easeOutCubic"})}}
+function bounceNav(){if(!motion)return;A.remove(".bn button.active svg");A({targets:".bn button.active svg",translateY:[0,-7,0],duration:450,easing:"easeOutQuad"})}
+function intro(){if(!motion)return;
+A({targets:".top .brand img",rotate:[-25,0],scale:[.5,1],duration:1000,easing:"easeOutElastic(1,.6)"});
+A({targets:".top .brand img",filter:["drop-shadow(0 0 0px rgba(139,77,255,0))","drop-shadow(0 0 10px rgba(139,77,255,.75))"],direction:"alternate",loop:true,duration:2200,easing:"easeInOutSine"});
+A({targets:".nav .nl",translateY:[-12,0],opacity:[0,1],delay:A.stagger(60,{start:200}),duration:500,easing:"easeOutCubic"});
+A({targets:".orbs i",translateX:()=>A.random(-140,140),translateY:()=>A.random(-90,90),scale:[.9,1.15],duration:()=>A.random(9000,14000),direction:"alternate",loop:true,easing:"easeInOutSine"})}
+if(motion)document.addEventListener("pointerdown",e=>{const t=e.target.closest(".btn,.chip,.ib,.bn button,.nl");if(!t)return;A.remove(t);A({targets:t,scale:[1,.93,1],duration:320,easing:"easeOutQuad"})});
 
 // ---------- карточки
 const card=x=>{const c=document.createElement("article");c.className="card"+(x.fallback?" fb":"");
@@ -199,13 +236,13 @@ c.onclick=()=>x.fallback?go("catalog"):openAnime(x);return c};
 const sch=x=>{const c=document.createElement("article");c.className="sch";const t=new Date(x.at);
 c.innerHTML=`<img loading="lazy" src="${esc(x.poster)}" alt=""><div><div class="ct" style="margin-top:0">${esc(x.title)}</div><div class="cs">Серия ${x.episode}${x.total?" из "+x.total:""} · ${esc(t.toLocaleString("ru",{weekday:"short",hour:"2-digit",minute:"2-digit"}))}</div><span class="cd" data-at="${x.at}">${cd(x.at)}</span></div>`;
 c.onclick=()=>openAnime({sid:x.sid,key:String(x.sid),title:x.title,poster:x.poster});return c};
-function fill(el,items,mk){el.innerHTML="";(items||[]).forEach(x=>el.appendChild(mk(x)))}
+function fill(el,items,mk){el.innerHTML="";(items||[]).forEach(x=>el.appendChild(mk(x)));reveal([...el.children])}
 const skel=n=>'<div class="skel"></div>'.repeat(n);
 const row=(id,t,more)=>`<section class="sec" id="${id}"><div class="sh"><h2>${t}</h2>${more?`<button class="lnk" data-v="${more}">Смотреть все ${`<svg class="i"><use href="#i-arr"/></svg>`}</button>`:""}</div><div class="scroller" id="${id}-c">${skel(7)}</div></section>`;
 
 // ---------- баннер
 function setHero(i){if(!slides.length)return;hi=(i+slides.length)%slides.length;const s=slides[hi],bg=$("#hbg");bg.style.opacity=0;
-setTimeout(()=>{bg.src=s.shot||s.poster||"/assets/hero.jpg";bg.style.opacity=1},180);
+setTimeout(()=>{bg.src=s.shot||s.poster||"/assets/hero.jpg";bg.style.opacity=1},180);heroIn();
 if(s.welcome){$("#htag").textContent="NoiseAnime";$("#hh").textContent="Смотри любимое аниме онлайн";$("#hm").innerHTML="";$("#hc").innerHTML="";$("#hd").textContent="В лучшем качестве, с русской озвучкой и новыми сериями каждый день.";$("#hw").onclick=$("#hi").onclick=()=>go("catalog");return}
 $("#htag").innerHTML=`<svg class="i"><use href="#i-flame"/></svg> В тренде · ${hi+1} из ${slides.length}`;$("#hh").textContent=s.title;
 $("#hm").innerHTML=[s.rating?`<span class="r">★ ${esc(s.rating)}</span>`:"",s.year,KIND[s.kind],s.status==="ongoing"?"Онгоинг":"",s.variants?.length>1?s.variants.length+" озвучек":""].filter(Boolean).map(v=>v.startsWith("<")?v:`<span>${esc(v)}</span>`).join("");
@@ -216,10 +253,10 @@ $("#ht").innerHTML=slides.length>1?slides.map((s,i)=>`<img data-i="${i}" src="${
 $$("#ht img").forEach(im=>im.onclick=()=>{setHero(+im.dataset.i);clearInterval(htimer)});setHero(0);clearInterval(htimer);if(slides.length>1)htimer=setInterval(()=>setHero(hi+1),7000)}
 
 // ---------- навигация
-const show=ids=>{["#home","#list","#detail","#comments"].forEach(s=>$(s).style.display=ids.includes(s)?"block":"none")};
-function setActive(v,g){$$("[data-v]").forEach(n=>{if(n.classList.contains("lnk"))return;n.classList.toggle("active",n.dataset.v===v&&!g)});$$("#gc .chip,#dgenres .chip").forEach(c=>c.classList.toggle("active",c.dataset.g===g))}
+const show=ids=>{["#home","#list","#detail","#comments"].forEach(s=>$(s).style.display=ids.includes(s)?"block":"none");pageIn(ids[0])};
+function setActive(v,g){setTimeout(bounceNav,0);$$("[data-v]").forEach(n=>{if(n.classList.contains("lnk"))return;n.classList.toggle("active",n.dataset.v===v&&!g)});$$("#gc .chip,#dgenres .chip").forEach(c=>c.classList.toggle("active",c.dataset.g===g))}
 const closeDrawer=()=>$("#drawer").classList.remove("open");
-async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание выхода серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog");
+async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание выхода серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog");reveal($$("#rows .sh"));
 const hide=id=>$("#"+id)&&($("#"+id).style.display="none"),ok=()=>my===req;
 const done=(id,items,mk)=>{if(!ok())return;if(!items?.length)return hide(id);fill($("#"+id+"-c"),items,mk)};
 try{const pop=await api("kodik/list?sort=shikimori_rating&limit=24");if(!ok())return;buildHero(pop);done("r-pop",pop.slice(0,14),card)}
@@ -228,18 +265,22 @@ api("kodik/list?sort=updated_at&limit=14").then(r=>done("r-new",r,card)).catch((
 api("kodik/list?sort=shikimori_rating&status=ongoing&limit=14").then(r=>done("r-ong",r,card)).catch(()=>hide("r-ong"));
 api("schedule").then(r=>done("r-sch",r.slice(0,12),sch)).catch(()=>hide("r-sch"))}
 async function go(v,g=""){view=v;genre=g;const my=++req;q.value="";setActive(v,g);closeDrawer();
-if(location.pathname!=="/")history.pushState(null,"","/");document.title=DEFTITLE;$("meta[name=description]").content=DEFDESC;
+if(location.pathname!=="/")history.pushState(null,"","/");document.title=DEFTITLE;$("meta[name=description]").content=DEFDESC;hit("/"+(v==="home"?"":"#"+v));
 if(v==="comments"){show(["#comments"]);scrollTo(0,0);return}
 if(v==="home"){show(["#home"]);scrollTo(0,0);loadHome(my);return}
-show(["#list"]);scrollTo(0,0);$("#fb").style.display=v==="catalog"?"flex":"none";
+show(["#list"]);scrollTo(0,0);$("#more").style.display="none";$("#fb").style.display=v==="catalog"?"flex":"none";
 const T={catalog:g||"Каталог аниме",top:"Топ аниме по рейтингу",season:"Сезон "+Y,schedule:"Расписание выхода серий",fav:"Избранное",hist:"История просмотров"};
 $("#lt").textContent=T[v];grid.className=v==="schedule"?"sgrid":"grid";
 if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто — открой аниме и нажми «В избранное»":"Ты ещё ничего не смотрел"}</div>`;return}
 grid.innerHTML=skel(12).replace(/class="skel"/g,'class="skel" style="flex:none"');
-const P={catalog:`kodik/list?sort=${sort}&limit=60${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=60`,schedule:"schedule"};
-try{const items=await api(P[v]);if(my!==req)return;if(!items.length)grid.innerHTML='<div class="empty">Ничего не найдено</div>';else fill(grid,items,v==="schedule"?sch:card)}
+const P={catalog:`kodik/list?sort=${sort}&limit=100${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
+try{const d=await apiFull(P[v]);if(my!==req)return;const items=d.results||[];
+if(v==="schedule")fill(grid,items,sch);else{lp={path:P[v],next:d.next,keys:new Set()};grid.innerHTML="";addCards(items)}
+if(!grid.children.length)grid.innerHTML='<div class="empty">Ничего не найдено</div>'}
 catch(e){if(my!==req)return;grid.className="grid";grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
-async function search(){const v=q.value.trim();if(!v)return go("home");view="catalog";show(["#list"]);$("#fb").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
+function addCards(items){const fresh=[];items.forEach(x=>{if(lp.keys.has(x.key))return;lp.keys.add(x.key);const c=card(x);grid.appendChild(c);fresh.push(c)});reveal(fresh);$("#more").style.display=lp.next?"inline-flex":"none"}
+$("#more").onclick=async()=>{const b=$("#more");b.disabled=true;b.textContent="Загрузка…";try{const d=await apiFull(lp.path+"&next="+encodeURIComponent(lp.next));lp.next=d.next;addCards(d.results||[])}catch(e){}b.disabled=false;b.textContent="Показать ещё"};
+async function search(){const v=q.value.trim();if(!v)return go("home");view="catalog";show(["#list"]);$("#more").style.display="none";$("#fb").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
 try{const r=await api("kodik/search?title="+encodeURIComponent(v));fill(grid,r,card);if(!r.length)grid.innerHTML='<div class="empty">Ничего не найдено</div>'}catch(e){grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
 q.addEventListener("keydown",e=>{if(e.key==="Enter"){search();q.blur()}});
 
@@ -251,17 +292,31 @@ $("#favbtn").onclick=()=>{let f=LS("fav",[]);f=inFav(current)?f.filter(x=>x.key!
 $("#back").onclick=()=>go(view,genre);$("#dwatch").onclick=()=>$("#player").scrollIntoView({behavior:"smooth",block:"center"});
 async function openAnime(x){if(x.fallback)return go("catalog");clearInterval(htimer);closeDrawer();show(["#detail"]);scrollTo(0,0);current=x;
 if(x.sid&&!location.pathname.startsWith("/anime/"+x.sid))history.pushState(null,"","/anime/"+x.sid);
-$("#dtitle").textContent=x.title||"";$("#dposter").src=x.poster||"";$("#dmeta").innerHTML="";$("#dgen").innerHTML="";$("#ddesc").textContent="";$("#episodes").innerHTML="";$("#translations").innerHTML="";$("#timer").style.display="none";
+$("#dtitle").textContent=x.title||"";$("#dposter").src=x.poster||"";$("#dmeta").innerHTML="";$("#dgen").innerHTML="";$("#ddesc").textContent="";$("#episodes").innerHTML="";$("#translations").innerHTML="";$("#timer").style.display="none";$("#srcTabs").innerHTML="";$("#al").style.display="none";$("#kod").style.display="";
 $("#player").innerHTML='<div style="padding:60px;text-align:center;color:#999">Загрузка…</div>';
 if(!x.detail){try{const r=await api("kodik/search?"+(x.sid?"shikimori_id="+x.sid:"title="+encodeURIComponent(x.title)));const f=r.find(i=>!x.sid||String(i.sid)===String(x.sid))||r[0];if(!f)throw Error("Не найдено в каталоге");x={...x,...f,poster:f.poster||x.poster,detail:true}}
 catch(e){$("#player").innerHTML=`<div style="padding:40px;text-align:center" class="error">${esc(e.message)}</div>`;return}}
 current=x;variant=0;const sid=x.sid;
-$("#dtitle").textContent=x.title;$("#dposter").src=x.poster||"";document.title="Смотреть "+x.title+" онлайн — NoiseAnime";
+$("#dtitle").textContent=x.title;$("#dposter").src=x.poster||"";document.title="Смотреть "+x.title+" онлайн — NoiseAnime";hit(location.pathname);
 $("#dmeta").innerHTML=[x.rating&&"★ "+x.rating,x.year,KIND[x.kind],x.status==="ongoing"?"Онгоинг":x.status==="released"?"Вышло":"",x.quality].filter(Boolean).map(v=>`<span class="chip">${esc(v)}</span>`).join("");
 $("#dgen").innerHTML=(x.genres||[]).map(g=>`<button class="chip" data-gg="${esc(g)}">${esc(g)}</button>`).join("");$$("#dgen [data-gg]").forEach(b=>b.onclick=()=>go("catalog",b.dataset.gg));
 $("#ddesc").textContent=x.description||"";favUI();
-const h=LS("hist",[]).filter(i=>i.key!==x.key);SV("hist",[slim(x),...h].slice(0,40));drawVariants();
+const h=LS("hist",[]).filter(i=>i.key!==x.key);SV("hist",[slim(x),...h].slice(0,40));alData=null;alS=alE=alT=null;renderSrc(true);loadAlloha(x);
 if(sid)api("next?sid="+sid).then(r=>{const n=r[0];if(!n||!current||current.sid!==sid)return;const t=$("#timer");t.style.display="block";t.innerHTML=`<svg class="i"><use href="#i-clock"/></svg> Серия ${n.episode}${n.total?" из "+n.total:""} выйдет через <span class="cd" data-at="${n.at}">${cd(n.at)}</span><div class="muted" style="font-weight:500;font-size:13px;margin-top:6px">${esc(new Date(n.at).toLocaleString("ru",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))} (ваше время)</div>`}).catch(()=>{})}
+let src=LS("src","kodik"),alData=null,alS=null,alE=null,alT=null;
+async function loadAlloha(x){const sid=x.sid;try{const r=await api("alloha?kp="+encodeURIComponent(x.kp||"")+"&imdb="+encodeURIComponent(x.imdb||"")+"&title="+encodeURIComponent(x.title||""));if(!r[0]||!current||current.sid!==sid)return;alData=r[0];renderSrc(false)}catch(e){}}
+function renderSrc(redraw){const t=$("#srcTabs");t.innerHTML="";const s=src==="alloha"&&alData?"alloha":"kodik";
+if(alData)[["kodik","Kodik"],["alloha","Alloha"]].forEach(([k,n])=>{const b=document.createElement("button");b.className="chip"+(k===s?" active":"");b.textContent="Плеер: "+n;b.onclick=()=>{src=k;SV("src",k);renderSrc(true)};t.appendChild(b)});
+$("#kod").style.display=s==="kodik"?"":"none";$("#al").style.display=s==="alloha"?"":"none";
+if(s==="alloha"){if(redraw||!$("#alEps").children.length)drawAlloha()}else if(redraw)drawVariants()}
+function drawAlloha(){const d=alData,sk=Object.keys(d.seasons||{});if(alS==null||!d.seasons[alS])alS=sk[0]??null;
+const S=$("#alSeasons");S.innerHTML="";if(sk.length>1)sk.forEach(k=>{const b=document.createElement("button");b.className="chip"+(k===alS?" active":"");b.textContent="Сезон "+k;b.onclick=()=>{alS=k;alE=null;drawAlloha()};S.appendChild(b)});
+const list=alS!=null?d.seasons[alS]:[],box=$("#alEps");box.innerHTML="";if(!alE||!list.includes(alE))alE=list[0]||null;
+list.forEach(e=>{const b=document.createElement("button");b.className="btn"+(e===alE?" active":"");b.textContent=e.n;b.onclick=()=>{alE=e;drawAlloha()};box.appendChild(b)});
+const tr=alE?.tr?.length?alE.tr:d.translations,T=$("#alTr");T.innerHTML="";if(!tr.find(t=>alT&&String(t.id)===String(alT.id)))alT=tr[0]||null;
+tr.forEach(t=>{const b=document.createElement("button");b.className="chip"+(alT&&String(t.id)===String(alT.id)?" active":"");b.textContent=t.name;b.onclick=()=>{alT=t;drawAlloha()};T.appendChild(b)});playAl()}
+function playAl(){const e=alE,t=alT;let base=(t&&t.iframe)||(e&&e.iframe)||alData.iframe;if(!base){$("#player").innerHTML='<div style="padding:40px;text-align:center" class="error">Alloha: нет ссылки на плеер</div>';return}
+if(base.startsWith("//"))base="https:"+base;try{const u=new URL(base);if(alS!=null&&e){u.searchParams.set("season",alS);u.searchParams.set("episode",e.n)}if(t&&t.id!=null&&t.id!=="")u.searchParams.set("translation",t.id);play(u.toString())}catch(err){play(base)}}
 function eps(v){const s=v?.seasons;if(!s)return null;const k=Object.keys(s).sort((a,b)=>+a-+b).pop(),e=s[k]?.episodes;return e&&Object.keys(e).length?e:null}
 function drawVariants(){const vs=current.variants||[],tr=$("#translations");tr.innerHTML="";
 if(vs.length>1)vs.forEach((v,i)=>{const b=document.createElement("button");b.className="chip"+(i===variant?" active":"");b.textContent=v.title;b.onclick=()=>{variant=i;drawVariants()};tr.appendChild(b)});
@@ -275,13 +330,14 @@ $("#gc").innerHTML='<button class="chip active" data-g="">Все жанры</but
 $("#dgenres").innerHTML=GENRES.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");
 $$("#gc .chip,#dgenres .chip").forEach(c=>c.onclick=()=>go("catalog",c.dataset.g));
 for(let y=Y+1;y>=2000;y--)$("#ys").insertAdjacentHTML("beforeend",`<option>${y}</option>`);
-$("#ss").onchange=e=>{sort=e.target.value;go("catalog",genre)};$("#ys").onchange=e=>{year=e.target.value;go("catalog",genre)};
+$("#ss").onchange=e=>{sort=e.target.value;go("catalog",genre)};$("#ks").onchange=e=>{kind=e.target.value;go("catalog",genre)};$("#st").onchange=e=>{status=e.target.value;go("catalog",genre)};$("#ys").onchange=e=>{year=e.target.value;go("catalog",genre)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b&&!b.dataset.g)go(b.dataset.v)});
 $("#brand").onclick=e=>{e.preventDefault();go("home")};$("#bmenu").onclick=()=>$("#drawer").classList.add("open");$("#dov").onclick=closeDrawer;
 const applyTheme=t=>{document.documentElement.dataset.theme=t;$("#theme").innerHTML=`<svg class="i"><use href="#i-${t==="light"?"sun":"moon"}"/></svg>`;document.querySelector("meta[name=theme-color]").content=t==="light"?"#f3f3f9":"#0b0b12"};
 applyTheme(document.documentElement.dataset.theme||"dark");
-$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"?"dark":"light";applyTheme(t);SV("theme",t)};
+$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"?"dark":"light";applyTheme(t);SV("theme",t);if(motion)A({targets:"#theme svg",rotate:[-120,0],scale:[.4,1],duration:600,easing:"easeOutBack"})};
 
+intro();
 // ---------- старт
 function route(){const m=location.pathname.match(/^\/anime\/(\d+)/);if(m)openAnime({sid:m[1],key:m[1],title:""});else go("home")}
 addEventListener("popstate",route);

@@ -1,4 +1,4 @@
-# AnimeHub
+# NoiseAnime
 
 ## Запуск
 1. `npm install`

@@ -2,6 +2,8 @@ import express from "express";
 import { fileURLToPath } from "url";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
+import { promisify } from "util";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -267,7 +269,112 @@ if (process.env.DEBUG_ALLOHA) app.get("/api/alloha/raw", async (req, res) => {
 app.get("/api/health", async (req, res) => {
   let kodikOk = false, error = null;
   try { await kodik("list", { types: "anime", limit: 1 }); kodikOk = true; } catch (e) { error = e.message; }
-  res.json({ kodikToken: !!TOKEN, kodikOk, error, allohaToken: !!process.env.ALLOHA_TOKEN });
+  res.json({ kodikToken: !!TOKEN, kodikOk, error, allohaToken: !!process.env.ALLOHA_TOKEN, accounts: authReady });
+});
+
+// ================= Аккаунты (логин + пароль) =================
+// Нужны переменные: DATABASE_URL (Postgres, например Neon) и SESSION_SECRET (длинная случайная строка)
+const scrypt = promisify(crypto.scrypt);
+const pgmod = await import("pg").catch(() => null);
+const Pool = pgmod?.default?.Pool || pgmod?.Pool;
+const SECRET = process.env.SESSION_SECRET || "";
+const DB = process.env.DATABASE_URL && Pool && SECRET.length >= 16
+  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL) ? false : { rejectUnauthorized: false }, max: 5 })
+  : null;
+let authReady = false;
+if (DB) {
+  DB.query(`create table if not exists users (
+    id serial primary key, username text not null, username_lc text not null unique,
+    pass text not null, fav jsonb not null default '[]', hist jsonb not null default '[]',
+    created_at timestamptz not null default now())`)
+    .then(() => { authReady = true; console.log("NoiseAnime: аккаунты включены"); })
+    .catch((e) => console.log("NoiseAnime: ошибка базы данных:", e.message));
+} else console.log("NoiseAnime: аккаунты выключены (нужны DATABASE_URL, SESSION_SECRET от 16 символов и пакет pg)");
+
+const sign = (t) => crypto.createHmac("sha256", SECRET).update(t).digest("base64url");
+const makeToken = (uid) => { const p = Buffer.from(JSON.stringify({ u: uid, e: Date.now() + 30 * 864e5 })).toString("base64url"); return p + "." + sign(p); };
+function readToken(t) {
+  if (!t || !SECRET) return null;
+  const [p, sg] = String(t).split(".");
+  if (!p || !sg) return null;
+  const good = sign(p);
+  if (sg.length !== good.length || !crypto.timingSafeEqual(Buffer.from(sg), Buffer.from(good))) return null;
+  try { const o = JSON.parse(Buffer.from(p, "base64url").toString()); return o.e > Date.now() ? o.u : null; } catch { return null; }
+}
+const cookieOf = (req, name) => {
+  for (const c of (req.headers.cookie || "").split(";")) { const i = c.indexOf("="); if (i > 0 && c.slice(0, i).trim() === name) return decodeURIComponent(c.slice(i + 1).trim()); }
+  return "";
+};
+const startSession = (req, res, uid) => res.cookie("na_session", makeToken(uid), { httpOnly: true, secure: req.secure, sameSite: "lax", maxAge: 30 * 864e5, path: "/" });
+async function hashPw(pw) { const salt = crypto.randomBytes(16); const h = await scrypt(pw, salt, 64); return salt.toString("hex") + ":" + h.toString("hex"); }
+async function checkPw(pw, stored) {
+  const [s, h] = String(stored).split(":");
+  const x = await scrypt(pw, Buffer.from(s, "hex"), 64), y = Buffer.from(h, "hex");
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+const attempts = new Map();
+const tooMany = (key, max, ms) => { const now = Date.now(), a = (attempts.get(key) || []).filter((t) => now - t < ms); attempts.set(key, a); return a.length >= max; };
+const noteTry = (key) => { (attempts.get(key) || attempts.set(key, []).get(key)).push(Date.now()); if (attempts.size > 5000) attempts.delete(attempts.keys().next().value); };
+const sameOrigin = (req) => { const o = req.get("origin"); if (!o) return true; try { return new URL(o).host === req.get("host"); } catch { return false; } };
+const fail = (res, code, msg) => res.status(code).json({ error: msg });
+const guard = (req, res, next) => {
+  if (!authReady) return fail(res, 503, "Аккаунты ещё не настроены на сервере");
+  if (!sameOrigin(req)) return fail(res, 403, "Запрос отклонён");
+  next();
+};
+const needUser = (req, res, next) => { const uid = readToken(cookieOf(req, "na_session")); if (!uid) return fail(res, 401, "Нужно войти"); req.uid = uid; next(); };
+app.use(["/api/auth", "/api/user"], express.json({ limit: "200kb" }));
+
+app.get("/api/auth/me", async (req, res) => {
+  if (!authReady) return res.json({ enabled: false, user: null });
+  const uid = readToken(cookieOf(req, "na_session"));
+  if (!uid) return res.json({ enabled: true, user: null });
+  try { const r = await DB.query("select id, username from users where id=$1", [uid]); res.json({ enabled: true, user: r.rows[0] || null }); }
+  catch { res.json({ enabled: true, user: null }); }
+});
+
+const NAME_RE = /^[A-Za-z0-9_.-]{3,20}$/;
+app.post("/api/auth/register", guard, async (req, res) => {
+  const { username, password } = req.body || {};
+  if (typeof username !== "string" || !NAME_RE.test(username)) return fail(res, 400, "Имя: 3–20 символов, только буквы, цифры, _ . -");
+  if (typeof password !== "string" || password.length < 8 || password.length > 128) return fail(res, 400, "Пароль: от 8 до 128 символов");
+  if (tooMany("reg|" + req.ip, 5, 3600e3)) return fail(res, 429, "Слишком много регистраций, попробуй позже");
+  noteTry("reg|" + req.ip);
+  try {
+    const r = await DB.query("insert into users (username, username_lc, pass) values ($1,$2,$3) returning id, username", [username, username.toLowerCase(), await hashPw(password)]);
+    startSession(req, res, r.rows[0].id);
+    res.json({ user: r.rows[0] });
+  } catch (e) { fail(res, e.code === "23505" ? 409 : 500, e.code === "23505" ? "Это имя уже занято" : "Ошибка сервера"); }
+});
+
+app.post("/api/auth/login", guard, async (req, res) => {
+  const { username, password } = req.body || {};
+  if (typeof username !== "string" || typeof password !== "string" || !username || password.length > 128) return fail(res, 400, "Введите имя и пароль");
+  const k1 = "log|" + req.ip + "|" + username.toLowerCase(), k2 = "logip|" + req.ip;
+  if (tooMany(k1, 8, 10 * 60e3) || tooMany(k2, 30, 10 * 60e3)) return fail(res, 429, "Слишком много попыток, подожди 10 минут");
+  try {
+    const r = await DB.query("select id, username, pass from users where username_lc=$1", [username.toLowerCase()]);
+    const u = r.rows[0];
+    if (!u || !(await checkPw(password, u.pass))) { noteTry(k1); noteTry(k2); return fail(res, 401, "Неверное имя или пароль"); }
+    startSession(req, res, u.id);
+    res.json({ user: { id: u.id, username: u.username } });
+  } catch { fail(res, 500, "Ошибка сервера"); }
+});
+
+app.post("/api/auth/logout", (req, res) => { res.clearCookie("na_session", { path: "/" }); res.json({ ok: true }); });
+
+const cut = (v, n) => String(v ?? "").slice(0, n);
+const cleanList = (a, max) => (Array.isArray(a) ? a.slice(0, max).map((x) => ({
+  key: cut(x?.key, 40), sid: x?.sid ? cut(x.sid, 12) : null, title: cut(x?.title, 200), poster: cut(x?.poster, 400), rating: cut(x?.rating, 6),
+  genres: Array.isArray(x?.genres) ? x.genres.slice(0, 4).map((g) => cut(g, 30)) : [], year: Number(x?.year) || null, kind: cut(x?.kind, 12), status: cut(x?.status, 12),
+})).filter((x) => x.key && x.title) : []);
+app.get("/api/user/data", guard, needUser, async (req, res) => {
+  try { const r = await DB.query("select fav, hist from users where id=$1", [req.uid]); res.json(r.rows[0] || { fav: [], hist: [] }); }
+  catch { fail(res, 500, "Ошибка сервера"); }
+});
+app.put("/api/user/data", guard, needUser, async (req, res) => {
+  try { await DB.query("update users set fav=$2::jsonb, hist=$3::jsonb where id=$1", [req.uid, JSON.stringify(cleanList(req.body?.fav, 500)), JSON.stringify(cleanList(req.body?.hist, 100))]); res.json({ ok: true }); }
+  catch { fail(res, 500, "Ошибка сервера"); }
 });
 app.get("/index.html", (req, res) => res.redirect(301, "/"));
 

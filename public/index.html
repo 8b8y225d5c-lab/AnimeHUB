@@ -39,6 +39,10 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inhe
 .orbs i:nth-child(1){left:-12vmax;top:6vh}.orbs i:nth-child(2){right:-14vmax;bottom:-12vmax;background:radial-gradient(circle,#2d7bff22,transparent 65%)}
 .dhead{perspective:900px}@keyframes pl{50%{box-shadow:0 0 0 6px #8b4dff33}}.cd{animation:pl 1.8s infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000b;padding:16px}.modal.open{display:grid}
+.mbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px 22px;width:min(400px,100%);box-shadow:var(--sh)}
+.inp{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-top:10px;outline:none}.inp:focus{border-color:var(--acc)}
+#loginBtn{height:40px;padding:0 14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .container{max-width:1320px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -46,7 +50,7 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inhe
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.4px;white-space:nowrap;cursor:pointer}
 .brand img{width:42px;height:42px;object-fit:contain}.brand b{color:var(--acc)}
 .nav{display:flex;gap:4px;margin-left:8px}
-.nl{border:0;background:none;padding:9px 11px;border-radius:10px;color:var(--muted);font-weight:700;cursor:pointer}
+.nl{border:0;background:none;padding:9px 9px;border-radius:10px;color:var(--muted);font-weight:700;cursor:pointer}
 .nl:hover{background:var(--card2);color:var(--text)}.nl.active{background:var(--acc);color:#fff}
 .sw{margin-left:auto;position:relative;flex:0 1 280px;min-width:150px}.sw svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted)}
 .search{width:100%;height:42px;border-radius:21px;border:1px solid var(--line);background:var(--card);padding:0 16px 0 44px;outline:none;font-size:16px}.search:focus{border-color:var(--acc)}
@@ -107,16 +111,17 @@ footer{margin-top:50px;border-top:1px solid var(--line);background:var(--bg2);pa
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:30px}.fg h4{margin:0 0 12px}.fg a,.fg button.fl{display:block;color:var(--muted);padding:4px 0;border:0;background:none;cursor:pointer;text-align:left}.fg a:hover,.fg button.fl:hover{color:var(--acc)}
 .fine{color:var(--muted);font-size:13px;line-height:1.55;margin-top:22px}
 .bn{display:none}
-@media(max-width:1180px){.bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg2);border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
+@media(max-width:1280px){.bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg2);border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
 .bn button{flex:1;border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}.bn button i{font-style:normal;font-size:20px}.bn button.active{color:var(--acc)}
 body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.hero{height:400px}.hh{font-size:32px}.hthumbs{display:none}.hbody{max-width:calc(100% - 40px);left:20px;bottom:30px}}
-@media(max-width:760px){.container{padding:0 14px}.top .container{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}.brand{font-size:22px}.sw{order:5;flex:1 1 100%}.btn.tg{margin-left:auto}.btn.tg span{display:inline}
+@media(max-width:760px){.container{padding:0 14px}.top .container{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}.brand{font-size:22px}.sw{order:5;flex:1 1 200px}#loginBtn{order:6;padding:0 12px}#loginBtn span{display:none}.btn.tg{margin-left:auto}.btn.tg span{display:inline}
 .hero{height:380px;border-radius:16px}.hh{font-size:27px}.grid{grid-template-columns:repeat(2,1fr)}.scroller>.card{flex-basis:140px}.sgrid{grid-template-columns:1fr}.dhead{grid-template-columns:1fr}.dhead img{width:150px}.dhead h1{font-size:25px}.fg{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="2"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="2"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.500 14.500A2.500 2.500 0 0 0 11 12c0-1.380-.5-2-1-3-1.070-2.140-.22-4.050 2-6 .5 2.500 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.150.43-2.290 1-3a2.500 2.500 0 0 0 2.500 2.500z"/></symbol>
@@ -144,11 +149,26 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
   </nav>
   <div class="sw"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Поиск аниме…" enterkeyhint="search" autocomplete="off"></div>
   <a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> <span>@Noise288</span></a>
+  <button class="btn" id="loginBtn" style="display:none"></button>
   <button class="ib" id="theme" aria-label="Сменить тему"><svg class="i"><use href="#i-moon"/></svg></button>
 </div></header>
 
+<div class="modal" id="authModal" role="dialog" aria-modal="true"><div class="mbox">
+  <button class="ib" id="aclose" aria-label="Закрыть" style="position:absolute;right:12px;top:12px;width:36px;height:36px;font-size:22px">×</button>
+  <div id="aform"><h3 id="atitle" style="margin:0 0 14px">Вход</h3>
+    <div class="chips"><button class="chip active" data-m="login">Вход</button><button class="chip" data-m="reg">Регистрация</button></div>
+    <input class="inp" id="au" placeholder="Имя пользователя" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20">
+    <input class="inp" id="ap" type="password" placeholder="Пароль" autocomplete="current-password" maxlength="128">
+    <input class="inp" id="ap2" type="password" placeholder="Повторите пароль" autocomplete="new-password" maxlength="128" style="display:none">
+    <div class="error" id="aerr" style="min-height:20px;margin-top:8px;font-size:14px"></div>
+    <button class="btn p" id="asub" style="width:100%;margin-top:6px">Войти</button>
+    <div class="muted" style="font-size:12px;margin-top:10px">Имя: 3–20 символов (буквы, цифры, _ . -). Пароль: от 8 символов.</div></div>
+  <div id="aprof" style="display:none"><h3 id="aname" style="margin:0 0 6px"></h3><div class="muted">Избранное и история сохраняются в аккаунте и доступны на всех устройствах.</div>
+    <div class="hbtns" style="margin-top:16px;flex-direction:column"><button class="btn" data-v="fav">Избранное</button><button class="btn" data-v="hist">История</button><button class="btn" id="alogout">Выйти</button></div></div>
+</div></div>
 <div class="drawer" id="drawer"><div class="dov" id="dov"></div><div class="dp">
   <a class="btn tg" style="width:100%" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> Telegram основателя — @Noise288</a>
+  <h4>Аккаунт</h4><button class="btn" style="width:100%;display:none" id="loginBtn2"></button>
   <h4>Разделы</h4>
   <button class="nl" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание выхода серий</button><button class="nl" data-v="season"><svg class="i"><use href="#i-cal"/></svg>Сезон</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button class="nl" data-v="hist"><svg class="i"><use href="#i-hist"/></svg>История</button><button class="nl" data-v="comments"><svg class="i"><use href="#i-chat"/></svg>Связь и комментарии</button>
   <h4>Жанры</h4><div class="chips" id="dgenres"></div>
@@ -255,7 +275,7 @@ $$("#ht img").forEach(im=>im.onclick=()=>{setHero(+im.dataset.i);clearInterval(h
 // ---------- навигация
 const show=ids=>{["#home","#list","#detail","#comments"].forEach(s=>$(s).style.display=ids.includes(s)?"block":"none");pageIn(ids[0])};
 function setActive(v,g){setTimeout(bounceNav,0);$$("[data-v]").forEach(n=>{if(n.classList.contains("lnk"))return;n.classList.toggle("active",n.dataset.v===v&&!g)});$$("#gc .chip,#dgenres .chip").forEach(c=>c.classList.toggle("active",c.dataset.g===g))}
-const closeDrawer=()=>$("#drawer").classList.remove("open");
+const closeDrawer=()=>{$("#drawer").classList.remove("open");$("#authModal").classList.remove("open")};
 async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание выхода серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),"kodik/list?sort=updated_at&limit=100");apiFull(hp.st.path).then(d=>{if(my===req)hp.start(d)}).catch(()=>{});
 const hide=id=>$("#"+id)&&($("#"+id).style.display="none"),ok=()=>my===req;
 const done=(id,items,mk)=>{if(!ok())return;if(!items?.length)return hide(id);fill($("#"+id+"-c"),items,mk)};
@@ -296,7 +316,7 @@ q.addEventListener("keydown",e=>{if(e.key==="Enter"){search();q.blur()}});
 const slim=x=>({key:x.key,sid:x.sid,title:x.title,poster:x.poster,rating:x.rating,genres:x.genres,year:x.year,kind:x.kind,status:x.status});
 const inFav=x=>LS("fav",[]).some(f=>f.key===x.key);
 function favUI(){const on=inFav(current);$("#favbtn").innerHTML=`<svg class="i${on?" f":""}"><use href="#i-star"/></svg> ${on?"В избранном":"В избранное"}`;$("#favbtn").classList.toggle("on",on)}
-$("#favbtn").onclick=()=>{let f=LS("fav",[]);f=inFav(current)?f.filter(x=>x.key!==current.key):[slim(current),...f];SV("fav",f);favUI()};
+$("#favbtn").onclick=()=>{let f=LS("fav",[]);f=inFav(current)?f.filter(x=>x.key!==current.key):[slim(current),...f];SV("fav",f);favUI();pushData()};
 $("#back").onclick=()=>go(view,genre);$("#dwatch").onclick=()=>$("#player").scrollIntoView({behavior:"smooth",block:"center"});
 async function openAnime(x){clearInterval(htimer);closeDrawer();show(["#detail"]);scrollTo(0,0);current=x;
 if(x.sid&&!location.pathname.startsWith("/anime/"+x.sid))history.pushState(null,"","/anime/"+x.sid);
@@ -309,7 +329,7 @@ $("#dtitle").textContent=x.title;$("#dposter").src=x.poster||"";document.title="
 $("#dmeta").innerHTML=[x.rating&&"★ "+x.rating,x.year,KIND[x.kind],x.status==="ongoing"?"Онгоинг":x.status==="released"?"Вышло":"",x.quality].filter(Boolean).map(v=>`<span class="chip">${esc(v)}</span>`).join("");
 $("#dgen").innerHTML=(x.genres||[]).map(g=>`<button class="chip" data-gg="${esc(g)}">${esc(g)}</button>`).join("");$$("#dgen [data-gg]").forEach(b=>b.onclick=()=>go("catalog",b.dataset.gg));
 $("#ddesc").textContent=x.description||"";favUI();
-const h=LS("hist",[]).filter(i=>i.key!==x.key);SV("hist",[slim(x),...h].slice(0,40));alData=null;alS=alE=alT=null;renderSrc(true);loadAlloha(x);
+const h=LS("hist",[]).filter(i=>i.key!==x.key);SV("hist",[slim(x),...h].slice(0,40));pushData();alData=null;alS=alE=alT=null;renderSrc(true);loadAlloha(x);
 if(sid)api("next?sid="+sid).then(r=>{const n=r[0];if(!n||!current||current.sid!==sid)return;const t=$("#timer");t.style.display="block";t.innerHTML=`<svg class="i"><use href="#i-clock"/></svg> Серия ${n.episode}${n.total?" из "+n.total:""} выйдет через <span class="cd" data-at="${n.at}">${cd(n.at)}</span><div class="muted" style="font-weight:500;font-size:13px;margin-top:6px">${esc(new Date(n.at).toLocaleString("ru",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))} (ваше время)</div>`}).catch(()=>{})}
 let src=LS("src","kodik"),alData=null,alS=null,alE=null,alT=null;
 async function loadAlloha(x){const sid=x.sid;try{const r=await api("alloha?kp="+encodeURIComponent(x.kp||"")+"&imdb="+encodeURIComponent(x.imdb||"")+"&title="+encodeURIComponent(x.title||""));if(!r[0]||!current||current.sid!==sid)return;alData=r[0];renderSrc(false)}catch(e){}}
@@ -345,7 +365,28 @@ const applyTheme=t=>{document.documentElement.dataset.theme=t;$("#theme").innerH
 applyTheme(document.documentElement.dataset.theme||"dark");
 $("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"?"dark":"light";applyTheme(t);SV("theme",t);if(motion)A({targets:"#theme svg",rotate:[-120,0],scale:[.4,1],duration:600,easing:"easeOutBack"})};
 
-intro();
+// ---------- аккаунты
+let me=null,authOn=false,amode="login",pt;
+function renderAuth(){["#loginBtn","#loginBtn2"].forEach(s=>{const b=$(s);if(!b)return;b.style.display=authOn?"":"none";b.innerHTML=`<svg class="i"><use href="#i-user"/></svg><span>${me?esc(me.username):"Войти"}</span>`})}
+function setMode(m){amode=m;$$("#aform [data-m]").forEach(c=>c.classList.toggle("active",c.dataset.m===m));$("#atitle").textContent=m==="reg"?"Регистрация":"Вход";$("#asub").textContent=m==="reg"?"Создать аккаунт":"Войти";$("#ap2").style.display=m==="reg"?"":"none";$("#ap").autocomplete=m==="reg"?"new-password":"current-password";$("#aerr").textContent=""}
+function openAuth(){closeDrawer();$("#aform").style.display=me?"none":"";$("#aprof").style.display=me?"":"none";if(me)$("#aname").textContent=me.username;else setMode(amode);$("#authModal").classList.add("open")}
+const closeAuth=()=>$("#authModal").classList.remove("open");
+async function submitAuth(){const u=$("#au").value.trim(),p=$("#ap").value,err=m=>{$("#aerr").textContent=m};
+if(!u||!p)return err("Введите имя и пароль");if(amode==="reg"&&p!==$("#ap2").value)return err("Пароли не совпадают");
+const b=$("#asub");b.disabled=true;
+try{const r=await fetch("/api/auth/"+(amode==="reg"?"register":"login"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})});const d=await r.json().catch(()=>({}));
+if(!r.ok){err(d.error||"Ошибка");return}me=d.user;$("#ap").value="";$("#ap2").value="";closeAuth();renderAuth();pullData()}
+catch(e){err("Нет связи с сервером")}finally{b.disabled=false}}
+async function logout(){try{await fetch("/api/auth/logout",{method:"POST"})}catch(e){}me=null;SV("fav",[]);SV("hist",[]);closeAuth();renderAuth();if(view==="fav"||view==="hist")go(view)}
+async function pullData(){try{const r=await fetch("/api/user/data");if(!r.ok)return;const d=await r.json();const merge=(a,b)=>{const seen=new Set();return[...a,...b].filter(x=>x&&x.key&&!seen.has(x.key)&&seen.add(x.key))};
+SV("fav",merge(LS("fav",[]),d.fav||[]).slice(0,500));SV("hist",merge(LS("hist",[]),d.hist||[]).slice(0,100));pushData();if(view==="fav"||view==="hist")go(view)}catch(e){}}
+function pushData(){if(!me)return;clearTimeout(pt);pt=setTimeout(()=>fetch("/api/user/data",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({fav:LS("fav",[]),hist:LS("hist",[])})}).catch(()=>{}),800)}
+async function authInit(){try{const r=await fetch("/api/auth/me"),d=await r.json();authOn=!!d.enabled;me=d.user||null}catch(e){}renderAuth();if(me)pullData()}
+$("#loginBtn").onclick=$("#loginBtn2").onclick=openAuth;$("#aclose").onclick=closeAuth;$("#authModal").onclick=e=>{if(e.target.id==="authModal")closeAuth()};
+$$("#aform [data-m]").forEach(c=>c.onclick=()=>setMode(c.dataset.m));$("#asub").onclick=submitAuth;$("#alogout").onclick=logout;
+["#au","#ap","#ap2"].forEach(s=>$(s).addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth()}));
+
+intro();authInit();
 // ---------- старт
 function route(){const m=location.pathname.match(/^\/anime\/(\d+)/);if(m)openAnime({sid:m[1],key:m[1],title:""});else go("home")}
 addEventListener("popstate",route);

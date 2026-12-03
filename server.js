@@ -75,7 +75,7 @@ function group(results) {
       key, sid: r.shikimori_id || md.shikimori_id || null,
       title: md.anime_title || md.title || r.title,
       poster: md.poster_url || md.anime_poster_url || "",
-      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind, status: md.anime_status,
+      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind, status: md.anime_status, kp: r.kinopoisk_id || md.kinopoisk_id || "", imdb: r.imdb_id || md.imdb_id || "", orig: r.title_orig || "",
       rating: md.shikimori_rating || md.kinopoisk_rating || "",
       genres: md.anime_genres || md.genres || [],
       year: r.year, quality: r.quality, description: md.anime_description || md.description || "",
@@ -90,13 +90,18 @@ const wrap = (fn) => async (req, res) => {
   catch (e) { res.status(e.status || 500).json({ error: e.message }); }
 };
 
-app.get("/api/kodik/list", wrap(async (q) => {
-  const d = await kodik("list", {
-    types: "anime,anime-serial", sort: q.sort || "shikimori_rating", order: "desc",
-    limit: Math.min(+q.limit || 24, 100), year: q.year, anime_genres: q.genre, anime_status: q.status, camrip: "false",
-  });
-  return group(d.results);
-}));
+app.get("/api/kodik/list", async (req, res) => {
+  try {
+    const q = req.query;
+    const d = await kodik("list", {
+      ...LIST, sort: q.sort || "shikimori_rating", limit: Math.min(+q.limit || 24, 100), year: q.year,
+      anime_genres: q.genre, anime_status: q.status, anime_kind: q.kind, next: q.next,
+    });
+    let next = null;
+    try { next = d.next_page ? new URL(d.next_page).searchParams.get("next") : null; } catch {}
+    res.json({ results: group(d.results), next, total: d.total });
+  } catch (e) { res.status(e.status || 500).json({ error: e.message }); }
+});
 
 app.get("/api/kodik/search", wrap(async (q) => {
   const p = { types: "anime,anime-serial", with_episodes: "true", limit: 50 };
@@ -213,6 +218,57 @@ app.get("/api/schedule", wrap(() => cached("schedule", 30 * 60e3, async () => {
   }));
   return out.sort((a, b) => a.at - b.at);
 })));
+
+// ================= Alloha (нужен свой токен партнёра: ALLOHA_TOKEN) =================
+const arr = (v) => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : []);
+function trList(v) {
+  if (!v) return [];
+  if (Array.isArray(v)) return v.map((t) => typeof t === "object" && t
+    ? { id: t.translation ?? t.id ?? t.translation_id, name: t.name ?? t.translation_name ?? t.title ?? String(t.translation ?? t.id), iframe: t.iframe }
+    : { id: t, name: String(t) });
+  if (typeof v === "object") return Object.entries(v).map(([k, t]) => typeof t === "string"
+    ? { id: k, name: k, iframe: t }
+    : { id: t?.translation ?? t?.id ?? k, name: t?.name ?? t?.title ?? k, iframe: t?.iframe });
+  return [];
+}
+function normAlloha(j) {
+  const d = j?.data || j;
+  if (!d || j?.status === "error") return null;
+  const seasons = {};
+  if (d.seasons && typeof d.seasons === "object") {
+    for (const [sk, sv] of Object.entries(d.seasons)) {
+      const eps = sv?.episodes ?? sv;
+      seasons[sk] = Object.entries(eps || {}).map(([ek, e]) => ({ n: e?.episode ?? +ek, iframe: e?.iframe, tr: trList(e?.translation) })).sort((a, b) => a.n - b.n);
+    }
+  }
+  const out = { name: d.name, year: d.year, iframe: d.iframe || "", translations: trList(d.translation_iframe || d.translation), seasons };
+  return out.iframe || Object.keys(seasons).length ? out : null;
+}
+async function allohaFetch(key, val) {
+  const T = process.env.ALLOHA_TOKEN;
+  const u = new URL("https://api.alloha.tv/");
+  u.searchParams.set("token", T); u.searchParams.set(key, val);
+  const r = await fetch(u, { signal: AbortSignal.timeout(9000) });
+  return r.json();
+}
+app.get("/api/alloha", wrap(async (q) => {
+  if (!process.env.ALLOHA_TOKEN) return [];
+  for (const [k, v] of [["kp", q.kp], ["imdb", q.imdb], ["name", q.title]]) {
+    if (!v) continue;
+    const r = await cached("al" + k + v, 30 * 60e3, async () => { try { return normAlloha(await allohaFetch(k, v)); } catch { return null; } });
+    if (r) return [r];
+  }
+  return [];
+}));
+if (process.env.DEBUG_ALLOHA) app.get("/api/alloha/raw", async (req, res) => {
+  try { const k = req.query.kp ? "kp" : req.query.imdb ? "imdb" : "name"; res.json(await allohaFetch(k, req.query[k] || req.query.title)); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+app.get("/api/health", async (req, res) => {
+  let kodikOk = false, error = null;
+  try { await kodik("list", { types: "anime", limit: 1 }); kodikOk = true; } catch (e) { error = e.message; }
+  res.json({ kodikToken: !!TOKEN, kodikOk, error, allohaToken: !!process.env.ALLOHA_TOKEN });
+});
 app.get("/index.html", (req, res) => res.redirect(301, "/"));
 
 app.use(express.static(PUB, { index: false, maxAge: "7d" }));

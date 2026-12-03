@@ -245,7 +245,7 @@ function setHero(i){if(!slides.length)return;hi=(i+slides.length)%slides.length;
 setTimeout(()=>{const u=s.shot||s.poster;if(u){bg.src=u;bg.style.opacity=1}else bg.style.opacity=0},180);heroIn();
 if(s.welcome){$("#htag").textContent="NoiseAnime";$("#hh").textContent="Смотри любимое аниме онлайн";$("#hm").innerHTML="";$("#hc").innerHTML="";$("#hd").textContent="В лучшем качестве, с русской озвучкой и новыми сериями каждый день.";$("#hw").onclick=$("#hi").onclick=()=>go("catalog");return}
 $("#htag").innerHTML=`<svg class="i"><use href="#i-flame"/></svg> В тренде · ${hi+1} из ${slides.length}`;$("#hh").textContent=s.title;
-$("#hm").innerHTML=[s.rating?`<span class="r">★ ${esc(s.rating)}</span>`:"",s.year,KIND[s.kind],s.status==="ongoing"?"Онгоинг":"",s.variants?.length>1?s.variants.length+" озвучек":""].filter(Boolean).map(v=>v.startsWith("<")?v:`<span>${esc(v)}</span>`).join("");
+$("#hm").innerHTML=[s.rating?`<span class="r">★ ${esc(s.rating)}</span>`:"",s.year,KIND[s.kind],s.status==="ongoing"?"Онгоинг":"",s.variants?.length>1?s.variants.length+" озвучек":""].filter(Boolean).map(v=>{v=String(v);return v.startsWith("<")?v:`<span>${esc(v)}</span>`}).join("");
 $("#hc").innerHTML=(s.genres||[]).slice(0,4).map(g=>`<span class="chip">${esc(g)}</span>`).join("");$("#hd").textContent=s.description||"";
 $("#hw").onclick=$("#hi").onclick=()=>openAnime(s);$$("#ht img").forEach((im,k)=>im.classList.toggle("on",k===hi))}
 function buildHero(items){slides=(items||[]).filter(x=>x.poster).slice(0,7);if(!slides.length)slides=[{welcome:1}];

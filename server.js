@@ -121,7 +121,7 @@ const verify = () => [["google-site-verification", process.env.GOOGLE_VERIFICATI
   .filter((x) => x[1]).map(([n, v]) => `<meta name="${n}" content="${e(v)}">`).join("");
 function page(req, { title, desc, path: p, img, ld, noscript }) {
   const S = site(req), r = (k, v) => (t) => t.split(k).join(v);
-  return [r("{{TITLE}}", e(title)), r("{{DESC}}", e(desc)), r("{{CANON}}", e(S + p)), r("{{OGIMG}}", e(img || S + "/assets/og.png")),
+  return [r("{{TITLE}}", e(title)), r("{{DESC}}", e(desc)), r("{{CANON}}", e(S + p)), r("{{OGIMG}}", e(img || S + "/assets/og.png?v=3")),
     r("{{VERIFY}}", verify()), r("{{JSONLD}}", JSON.stringify(ld).replace(/</g, "\\u003c")), r("{{NOSCRIPT}}", noscript || "")]
     .reduce((t, f) => f(t), TPL);
 }
@@ -378,5 +378,5 @@ app.put("/api/user/data", guard, needUser, async (req, res) => {
 });
 app.get("/index.html", (req, res) => res.redirect(301, "/"));
 
-app.use(express.static(PUB, { index: false, maxAge: "7d" }));
+app.use(express.static(PUB, { index: false, maxAge: "1h" }));
 app.listen(PORT, () => { console.log("NoiseAnime: http://localhost:" + PORT); if (!TOKEN) findToken(); });

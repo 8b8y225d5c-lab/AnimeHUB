@@ -35,19 +35,19 @@
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{-webkit-tap-highlight-color:transparent}
 .i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.i.f{fill:currentColor}
-.nl{display:inline-flex;align-items:center;gap:8px}.dp .nl{display:flex;gap:12px;padding:12px}.ib .i{width:22px;height:22px}.lnk{display:inline-flex;align-items:center;gap:6px}.bn .i{width:24px;height:24px}.btn .i{width:1.1em;height:1.1em}.tag{display:inline-flex;align-items:center;gap:6px}
+.nl{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.dp .nl{display:flex;gap:12px;padding:12px}.ib .i{width:22px;height:22px}.lnk{display:inline-flex;align-items:center;gap:6px}.bn .i{width:24px;height:24px}.btn .i{width:1.1em;height:1.1em}.tag{display:inline-flex;align-items:center;gap:6px}
 .orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.orbs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(circle,#b5f23d1f,transparent 65%)}
 .orbs i:nth-child(1){left:-12vmax;top:6vh}.orbs i:nth-child(2){right:-14vmax;bottom:-12vmax;background:radial-gradient(circle,#ffffff0d,transparent 65%)}
-.dhead{perspective:900px}@keyframes pl{50%{box-shadow:0 0 0 6px #b5f23d33}}.cd{animation:pl 1.8s infinite}
+.dhead{perspective:900px}@keyframes pl{50%{box-shadow:0 0 0 6px #b5f23d33}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000b;padding:16px}.modal.open{display:grid}
 .mbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px 22px;width:min(400px,100%);box-shadow:var(--sh)}
 .inp{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-top:10px;outline:none}.inp:focus{border-color:var(--acc)}
-#loginBtn{height:40px;padding:0 14px}
-h1,h2,.hh,.brand,.dhead h1,.sh h2{font-family:Manrope,Inter,system-ui,sans-serif}
+#loginBtn{height:44px;padding:0 14px}
+h1,h2,.hh,.brand,.dhead h1,.sh :is(h1,h2){font-family:Manrope,Inter,system-ui,sans-serif}
 :focus-visible{outline:2px solid var(--acct);outline-offset:2px;border-radius:8px}
 .top .container{min-height:72px}.brand{font-weight:800}
-.sh h2:before{background:linear-gradient(var(--acc),var(--acc2))}
+.sh :is(h1,h2):before{background:linear-gradient(var(--acc),var(--acc2))}
 .card:hover .pw{box-shadow:0 0 0 2px var(--acc),var(--sh)}.card .ct{font-weight:700}
 .pw{border:1px solid var(--line)}.sch{box-shadow:var(--sh)}
 .hero{border-radius:24px;box-shadow:var(--sh)}.hh{letter-spacing:-.8px}
@@ -56,11 +56,15 @@ h1,h2,.hh,.brand,.dhead h1,.sh h2{font-family:Manrope,Inter,system-ui,sans-serif
 .inp:focus{box-shadow:0 0 0 3px var(--accsoft)}
 ::selection{background:var(--acc);color:var(--on)}
 .sdrop{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:60;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:6px;max-height:60vh;overflow:auto}
-.sdrop .h{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.sdrop .h{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;color:var(--muted);font-size:12px;}
 .sdrop .it{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer;color:var(--text)}.sdrop .it:hover{background:var(--card2)}
 .sdrop .it .i{color:var(--muted)}.sdrop .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sdrop .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:0 6px}.sdrop .x:hover{color:var(--text)}
 .sdrop .h .x{font-size:12px;text-transform:none;letter-spacing:0;color:var(--acct);font-weight:700}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--acc);color:var(--on);padding:10px 14px;border-radius:10px;font-weight:700}.skip:focus{left:8px}
+main:focus{outline:none}
+.rtools{display:flex;align-items:center;gap:14px}.rb{display:none;gap:8px}@media(hover:hover) and (pointer:fine){.rb{display:flex}}.ib.sm{width:36px;height:36px}
+@media(pointer:coarse){.chip{min-height:40px}.eps .btn{height:44px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .container{max-width:1320px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -70,13 +74,13 @@ h1,h2,.hh,.brand,.dhead h1,.sh h2{font-family:Manrope,Inter,system-ui,sans-serif
 .nav{display:flex;gap:4px;margin-left:8px}
 .nl{border:0;background:none;padding:9px 9px;border-radius:10px;color:var(--muted);font-weight:700;cursor:pointer}
 .nl:hover{background:var(--card2);color:var(--text)}.nl.active{background:var(--accsoft);color:var(--acct)}
-.sw{margin-left:auto;position:relative;flex:0 1 280px;min-width:150px}.sw svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted)}
+.sw{margin-left:auto;position:relative;flex:0 1 280px;min-width:150px}.sw>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted)}
 .search{width:100%;height:42px;border-radius:21px;border:1px solid var(--line);background:var(--card);padding:0 16px 0 44px;outline:none;font-size:16px}.search:focus{border-color:var(--acc)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;white-space:nowrap;transition:.15s}
 .btn:hover{border-color:var(--acc)}.btn.p{background:linear-gradient(135deg,#a3e635,#d2ff72);border:0;color:var(--on);box-shadow:0 8px 22px #b5f23d33}.btn.p:hover{filter:brightness(1.06)}
-.btn.g{background:#ffffff26;border-color:#ffffff40;color:#fff}.btn.tg{background:#229ed9;border:0;color:#fff;height:40px;padding:0 16px}
+.btn.g{background:#ffffff26;border-color:#ffffff40;color:#fff}.btn.tg{background:#229ed9;border:0;color:#fff;height:44px;padding:0 16px}
 .btn.on{border-color:#f0a81a;color:#f0a81a}.btn.active{border-color:var(--acc);background:var(--acc);color:var(--on)}
-.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:19px;flex:none}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:19px;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 button.chip:hover{border-color:var(--acc)}.chip.active{background:var(--acc);border-color:var(--acc);color:var(--on)}
@@ -94,8 +98,8 @@ button.chip:hover{border-color:var(--acc)}.chip.active{background:var(--acc);bor
 .hthumbs{position:absolute;right:20px;bottom:20px;display:flex;gap:8px;z-index:2}
 .hthumbs img{width:60px;height:86px;object-fit:cover;border-radius:9px;opacity:.5;border:2px solid transparent;cursor:pointer}.hthumbs img.on{opacity:1;border-color:var(--acc2)}
 .sec{margin-top:34px}.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.sh h2{margin:0;font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}.sh h2:before{content:"";width:5px;height:24px;border-radius:5px;background:var(--acc)}
-.lnk{border:0;background:none;color:var(--acct);font-weight:700;cursor:pointer;padding:6px 0}
+.sh :is(h1,h2){margin:0;font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}.sh :is(h1,h2):before{content:"";width:5px;height:24px;border-radius:5px;background:var(--acc)}
+.lnk{white-space:nowrap;border:0;background:none;color:var(--acct);font-weight:700;cursor:pointer;padding:6px 0}
 .scroller{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scroller::-webkit-scrollbar{display:none}
 .scroller>.card{flex:0 0 172px;scroll-snap-align:start}.scroller>.sch{flex:0 0 310px;scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:18px 14px}
@@ -123,7 +127,7 @@ button.chip:hover{border-color:var(--acc)}.chip.active{background:var(--acc);bor
 .muted{color:var(--muted)}
 .drawer{position:fixed;inset:0;z-index:90;display:none}.drawer.open{display:block}.dov{position:absolute;inset:0;background:#000b}
 .dp{position:absolute;left:0;top:0;bottom:0;width:min(86vw,340px);background:var(--bg2);padding:calc(env(safe-area-inset-top) + 18px) 18px 90px;overflow:auto}
-.dp h4{margin:18px 0 10px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.dp h4{margin:18px 0 10px;color:var(--muted);font-size:13px;}
 .dp .nl{display:block;width:100%;text-align:left;font-size:16px}
 footer{margin-top:50px;border-top:1px solid var(--line);background:var(--bg2);padding:34px 0 30px}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:30px}.fg h4{margin:0 0 12px}.fg a,.fg button.fl{display:block;color:var(--muted);padding:4px 0;border:0;background:none;cursor:pointer;text-align:left}.fg a:hover,.fg button.fl:hover{color:var(--acc)}
@@ -131,13 +135,14 @@ footer{margin-top:50px;border-top:1px solid var(--line);background:var(--bg2);pa
 .bn{display:none}
 @media(max-width:1280px){.bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg2);border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
 .bn button{flex:1;border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}.bn button i{font-style:normal;font-size:20px}.bn button.active{color:var(--acct)}
-body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.hero{height:400px}.hh{font-size:32px}.hthumbs{display:none}.hbody{max-width:calc(100% - 40px);left:20px;bottom:30px}}
-@media(max-width:760px){.container{padding:0 14px}.top .container{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}.brand{font-size:22px}.sw{order:5;flex:1 1 200px}#loginBtn{order:6;padding:0 12px}#loginBtn span{display:none}.btn.tg{margin-left:auto}.btn.tg span{display:inline}
-.hero{height:380px;border-radius:16px}.hh{font-size:27px}.grid{grid-template-columns:repeat(2,1fr)}.scroller>.card{flex-basis:140px}.sgrid{grid-template-columns:1fr}.dhead{grid-template-columns:1fr}.dhead img{width:150px}.dhead h1{font-size:25px}.fg{grid-template-columns:1fr}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.hero{height:auto;min-height:400px}.hh{font-size:32px}.hthumbs{display:none}.hbody{position:relative;left:auto;bottom:auto;max-width:100%;padding:90px 22px 28px}}
+@media(max-width:760px){.container{padding:0 14px}.top .container{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}.brand{font-size:22px}.sw{order:5;flex:1 1 200px}#loginBtn{order:6;padding:0 12px}#theme{order:7}.sh :is(h1,h2){font-size:20px}#loginBtn span{display:none}.btn.tg{margin-left:auto}.btn.tg span{display:inline}
+.hero{min-height:380px;border-radius:16px}.hbody{padding:70px 18px 24px}.hh{font-size:27px}.grid{grid-template-columns:repeat(2,1fr)}.scroller>.card{flex-basis:140px}.sgrid{grid-template-columns:1fr}.dhead{grid-template-columns:1fr}.dhead img{width:150px}.dhead h1{font-size:25px}.fg{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Перейти к содержимому</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
@@ -159,19 +164,18 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 </defs></svg>
 <noscript>{{NOSCRIPT}}</noscript>
 <noscript><div><img src="https://mc.yandex.ru/watch/114838588" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<div class="orbs" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="container">
   <a class="brand" href="/" id="brand"><img src="/assets/logo.png?v=3" alt="NoiseAnime" width="42" height="42"><span>Noise<b>Anime</b></span></a>
   <nav class="nav" aria-label="Разделы">
-    <button class="nl active" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button class="nl" data-v="season"><svg class="i"><use href="#i-cal"/></svg>Сезон</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button class="nl" data-v="hist"><svg class="i"><use href="#i-hist"/></svg>История</button>
+    <button class="nl active" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button class="nl" data-v="season"><svg class="i"><use href="#i-cal"/></svg>Сезон</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button>
   </nav>
-  <div class="sw"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Поиск аниме…" enterkeyhint="search" autocomplete="off"><div class="sdrop" id="sdrop"></div></div>
+  <div class="sw"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Поиск…" aria-label="Поиск аниме" enterkeyhint="search" autocomplete="off"><div class="sdrop" id="sdrop"></div></div>
   <a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> <span>@Noise288</span></a>
   <button class="btn" id="loginBtn" style="display:none"></button>
   <button class="ib" id="theme" aria-label="Сменить тему"><svg class="i"><use href="#i-moon"/></svg></button>
 </div></header>
 
-<div class="modal" id="authModal" role="dialog" aria-modal="true"><div class="mbox">
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="Вход и регистрация"><div class="mbox">
   <button class="ib" id="aclose" aria-label="Закрыть" style="position:absolute;right:12px;top:12px;width:36px;height:36px;font-size:22px">×</button>
   <div id="aform"><h3 id="atitle" style="margin:0 0 14px">Вход</h3>
     <div class="chips"><button class="chip active" data-m="login">Вход</button><button class="chip" data-m="reg">Регистрация</button></div>
@@ -192,7 +196,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
   <h4>Жанры</h4><div class="chips" id="dgenres"></div>
 </div></div>
 
-<main>
+<main id="main" tabindex="-1">
 <div id="home"><div class="container">
   <h1 class="sr">NoiseAnime — смотреть аниме онлайн бесплатно</h1>
   <section class="hero" id="hero">
@@ -205,7 +209,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 </div></div>
 
 <div id="list" class="panel"><div class="container">
-  <div class="sh" style="margin-top:22px"><h2 id="lt">Каталог</h2></div>
+  <div class="sh" style="margin-top:22px"><h1 id="lt">Каталог</h1></div>
+  <div class="chips" id="ftabs" style="display:none;margin-bottom:16px"><button class="chip" data-v="fav">Избранное</button><button class="chip" data-v="hist">История</button></div>
   <div class="fbar" id="fb"><select class="sel" id="ss"><option value="shikimori_rating">По рейтингу</option><option value="updated_at">Недавно обновлены</option><option value="year">По году выхода</option></select><select class="sel" id="ys"><option value="">Все годы</option></select><select class="sel" id="ks"><option value="">Все типы</option><option value="tv,tv13,tv24,tv48">Сериалы</option><option value="movie">Фильмы</option><option value="ova">OVA</option><option value="ona">ONA</option><option value="special">Спешлы</option></select><select class="sel" id="st"><option value="">Любой статус</option><option value="ongoing">Онгоинги</option><option value="released">Вышедшие</option><option value="anons">Анонсы</option></select><div class="scroller" id="gc"></div></div>
   <div id="grid" class="grid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="more" style="display:none">Показать ещё</button></div>
 </div></div>
@@ -244,6 +249,7 @@ const Y=new Date().getFullYear(),q=$("#q"),grid=$("#grid");
 let view="home",genre="",sort="updated_at",year="",kind="",status="",lp={path:"",next:null,keys:new Set()},current=null,variant=0,slides=[],hi=0,htimer,req=0;
 const apiFull=async p=>{const r=await fetch("/api/"+p),d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw Error(d.error||"Ошибка сервера");return d};
 const api=p=>apiFull(p).then(d=>d.results||[]);
+const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
 const pad=n=>String(n).padStart(2,"0");
 function cd(at){let s=Math.floor((at-Date.now())/1000);if(s<=0)return"Уже вышла";const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s%=60;return(d?d+"д ":"")+pad(h)+":"+pad(m)+":"+pad(s)}
 setInterval(()=>$$("[data-at]").forEach(e=>e.textContent=cd(+e.dataset.at)),1000);
@@ -253,7 +259,7 @@ $("#yr").textContent=Y;
 let hitN=0;function hit(u){if(!window.ym||hitN++===0)return;ym(114838588,"hit",u,{title:document.title})}
 const A=window.anime,motion=!!A&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IO=motion&&"IntersectionObserver" in window?new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).map(e=>e.target);if(!v.length)return;v.forEach(t=>IO.unobserve(t));
-A({targets:v,opacity:[0,1],translateY:[22,0],scale:[.96,1],delay:A.stagger(45),duration:520,easing:"easeOutCubic"})},{rootMargin:"0px 0px -30px 0px"}):null;
+A({targets:v,opacity:[0,1],translateY:[14,0],delay:A.stagger(40),duration:520,easing:"easeOutCubic"})},{rootMargin:"0px 0px -30px 0px"}):null;
 function reveal(list){if(!IO)return;list.forEach(e=>{e.style.opacity=0;IO.observe(e)})}
 function heroIn(){if(!motion)return;A.remove("#hh,#hm,#hc,#hd,.hbtns,#hbg");A({targets:"#hh,#hm,#hc,#hd,.hbtns",translateY:[24,0],opacity:[0,1],delay:A.stagger(90),duration:650,easing:"easeOutCubic"});A({targets:"#hbg",scale:[1.12,1],duration:7000,easing:"linear"})}
 function pageIn(id){if(!motion||!id)return;A({targets:id+" > .container",opacity:[0,1],translateY:[14,0],duration:450,easing:"easeOutQuad"});
@@ -261,40 +267,39 @@ if(id==="#detail"){A({targets:"#dposter",rotateY:[-35,0],opacity:[0,1],duration:
 function bounceNav(){if(!motion)return;A.remove(".bn button.active svg");A({targets:".bn button.active svg",translateY:[0,-7,0],duration:450,easing:"easeOutQuad"})}
 function intro(){if(!motion)return;
 A({targets:".top .brand img",rotate:[-25,0],scale:[.5,1],duration:1000,easing:"easeOutElastic(1,.6)"});
-A({targets:".top .brand img",filter:["drop-shadow(0 0 0px rgba(181,242,61,0))","drop-shadow(0 0 10px rgba(181,242,61,.7))"],direction:"alternate",loop:true,duration:2200,easing:"easeInOutSine"});
 A({targets:".nav .nl",translateY:[-12,0],opacity:[0,1],delay:A.stagger(60,{start:200}),duration:500,easing:"easeOutCubic"});
-A({targets:".orbs i",translateX:()=>A.random(-140,140),translateY:()=>A.random(-90,90),scale:[.9,1.15],duration:()=>A.random(9000,14000),direction:"alternate",loop:true,easing:"easeInOutSine"})}
+}
 if(motion)document.addEventListener("pointerdown",e=>{const t=e.target.closest(".btn,.chip,.ib,.bn button,.nl");if(!t)return;A.remove(t);A({targets:t,scale:[1,.93,1],duration:320,easing:"easeOutQuad"})});
 
 // ---------- карточки
 const card=x=>{const c=document.createElement("article");c.className="card";
-c.innerHTML=`<div class="pw">${x.poster?`<img loading="lazy" src="${esc(x.poster)}" alt="${esc(x.title)}" onerror="this.remove()">`:""}${x.rating?`<span class="rt">${esc(x.rating)}</span>`:""}${x.status==="ongoing"?'<span class="bd">Онгоинг</span>':""}</div><div class="ct">${esc(x.title)}</div><div class="cs">${esc([x.year,KIND[x.kind],(x.genres||[])[0]].filter(Boolean).join(" • "))}</div>`;
-c.onclick=()=>openAnime(x);return c};
+c.innerHTML=`<div class="pw">${x.poster?`<img loading="lazy" src="${esc(x.poster)}" alt="${esc(x.title)}" onerror="this.remove()">`:""}${x.rating?`<span class="rt">${esc(x.rating)}</span>`:""}${x.status==="ongoing"?'<span class="bd">Онгоинг</span>':""}</div><div class="ct">${esc(x.title)}</div><div class="cs">${esc([KIND[x.kind],x.year].filter(Boolean).join(", "))}</div>`;
+c.tabIndex=0;c.setAttribute("role","link");c.setAttribute("aria-label",x.title);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openAnime(x)}};c.onclick=()=>openAnime(x);return c};
 const sch=x=>{const c=document.createElement("article");c.className="sch";const t=new Date(x.at);
-c.innerHTML=`<img loading="lazy" src="${esc(x.poster)}" alt=""><div><div class="ct" style="margin-top:0">${esc(x.title)}</div><div class="cs">Серия ${x.episode}${x.total?" из "+x.total:""} · ${esc(t.toLocaleString("ru",{weekday:"short",hour:"2-digit",minute:"2-digit"}))}</div><span class="cd" data-at="${x.at}">${cd(x.at)}</span></div>`;
-c.onclick=()=>openAnime({sid:x.sid,key:String(x.sid),title:x.title,poster:x.poster});return c};
+c.innerHTML=`<img loading="lazy" src="${esc(x.poster)}" alt=""><div><div class="ct" style="margin-top:0">${esc(x.title)}</div><div class="cs">Серия ${x.episode}${x.total?" из "+x.total:""}</div><div class="cs">${esc(t.toLocaleString("ru",{weekday:"short",hour:"2-digit",minute:"2-digit"}))}</div><span class="cd" data-at="${x.at}">${cd(x.at)}</span></div>`;
+c.tabIndex=0;c.setAttribute("role","link");c.setAttribute("aria-label",x.title);const go1=()=>openAnime({sid:x.sid,key:String(x.sid),title:x.title,poster:x.poster});c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go1()}};c.onclick=go1;return c};
 function fill(el,items,mk){el.innerHTML="";(items||[]).forEach(x=>el.appendChild(mk(x)));reveal([...el.children])}
 const skel=n=>'<div class="skel"></div>'.repeat(n);
 const ALL='<section class="sec" id="r-all"><div class="sh"><h2>Все аниме</h2></div><div class="grid" id="hgrid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="hmore" style="display:none">Показать ещё</button></div></section>';
-const row=(id,t,more)=>`<section class="sec" id="${id}"><div class="sh"><h2>${t}</h2>${more?`<button class="lnk" data-v="${more}">Смотреть все ${`<svg class="i"><use href="#i-arr"/></svg>`}</button>`:""}</div><div class="scroller" id="${id}-c">${skel(7)}</div></section>`;
+const row=(id,t,more)=>`<section class="sec" id="${id}"><div class="sh"><h2>${t}</h2><div class="rtools"><span class="rb"><button class="ib sm" data-sc="-1" data-t="${id}-c" aria-label="Прокрутить назад"><svg class="i"><use href="#i-back"/></svg></button><button class="ib sm" data-sc="1" data-t="${id}-c" aria-label="Прокрутить вперёд"><svg class="i"><use href="#i-arr"/></svg></button></span>${more?`<button class="lnk" data-v="${more}">Смотреть все</button>`:""}</div></div><div class="scroller" id="${id}-c">${skel(7)}</div></section>`;
 
 // ---------- баннер
 function setHero(i){if(!slides.length)return;hi=(i+slides.length)%slides.length;const s=slides[hi],bg=$("#hbg");bg.style.opacity=0;
 setTimeout(()=>{const u=s.shot||s.poster;if(u){bg.src=u;bg.style.opacity=1}else bg.style.opacity=0},180);heroIn();
-if(s.welcome){$("#htag").textContent="NoiseAnime";$("#hh").textContent="Смотри любимое аниме онлайн";$("#hm").innerHTML="";$("#hc").innerHTML="";$("#hd").textContent="В лучшем качестве, с русской озвучкой и новыми сериями каждый день.";$("#hw").onclick=$("#hi").onclick=()=>go("catalog");return}
-$("#htag").innerHTML=`<svg class="i"><use href="#i-flame"/></svg> В тренде · ${hi+1} из ${slides.length}`;$("#hh").textContent=s.title;
-$("#hm").innerHTML=[s.rating?`<span class="r">★ ${esc(s.rating)}</span>`:"",s.year,KIND[s.kind],s.status==="ongoing"?"Онгоинг":"",s.variants?.length>1?s.variants.length+" озвучек":""].filter(Boolean).map(v=>{v=String(v);return v.startsWith("<")?v:`<span>${esc(v)}</span>`}).join("");
+if(s.welcome){$("#htag").textContent="NoiseAnime";$("#hh").textContent="Смотри любимое аниме онлайн";$("#hm").innerHTML="";$("#hc").innerHTML="";$("#hd").textContent="В лучшем качестве, с русской озвучкой и новыми сериями каждый день.";$("#hw").onclick=()=>go("catalog");$("#hi").textContent="Расписание";$("#hi").onclick=()=>go("schedule");return}
+$("#htag").innerHTML=`<svg class="i"><use href="#i-flame"/></svg> В тренде: ${hi+1} из ${slides.length}`;$("#hh").textContent=s.title;
+$("#hm").innerHTML=[s.rating?`<span class="r">★ ${esc(s.rating)}</span>`:"",s.year,KIND[s.kind],s.status==="ongoing"?"Онгоинг":"",s.variants?.length>1?s.variants.length+" "+pl(s.variants.length,"озвучка","озвучки","озвучек"):""].filter(Boolean).map(v=>{v=String(v);return v.startsWith("<")?v:`<span>${esc(v)}</span>`}).join("");
 $("#hc").innerHTML=(s.genres||[]).slice(0,4).map(g=>`<span class="chip">${esc(g)}</span>`).join("");$("#hd").textContent=s.description||"";
-$("#hw").onclick=$("#hi").onclick=()=>openAnime(s);$$("#ht img").forEach((im,k)=>im.classList.toggle("on",k===hi))}
+$("#hw").onclick=()=>openAnime(s);const hf=()=>{$("#hi").innerHTML=`<svg class="i${favHas(s)?" f":""}"><use href="#i-star"/></svg> ${favHas(s)?"В избранном":"В избранное"}`};hf();$("#hi").onclick=()=>{favToggle(s);hf()};$$("#ht img").forEach((im,k)=>im.classList.toggle("on",k===hi))}
 function buildHero(items){slides=(items||[]).filter(x=>x.poster).slice(0,7);if(!slides.length)slides=[{welcome:1}];
-$("#ht").innerHTML=slides.length>1?slides.map((s,i)=>`<img data-i="${i}" src="${esc(s.poster)}" alt="">`).join(""):"";
-$$("#ht img").forEach(im=>im.onclick=()=>{setHero(+im.dataset.i);clearInterval(htimer)});setHero(0);clearInterval(htimer);if(slides.length>1)htimer=setInterval(()=>setHero(hi+1),7000)}
+$("#ht").innerHTML=slides.length>1?slides.map((s,i)=>`<img data-i="${i}" src="${esc(s.poster)}" alt="Слайд ${i+1}: ${esc(s.title)}" role="button" tabindex="0">`).join(""):"";
+$$("#ht img").forEach(im=>{im.onclick=()=>{setHero(+im.dataset.i);clearInterval(htimer)};im.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();im.click()}}});setHero(0);clearInterval(htimer);if(slides.length>1)htimer=setInterval(()=>setHero(hi+1),7000)}
 
 // ---------- навигация
 const show=ids=>{["#home","#list","#detail","#comments"].forEach(s=>$(s).style.display=ids.includes(s)?"block":"none");pageIn(ids[0])};
 function setActive(v,g){setTimeout(bounceNav,0);$$("[data-v]").forEach(n=>{if(n.classList.contains("lnk"))return;n.classList.toggle("active",n.dataset.v===v&&!g)});$$("#gc .chip,#dgenres .chip").forEach(c=>c.classList.toggle("active",c.dataset.g===g))}
 const closeDrawer=()=>{$("#drawer").classList.remove("open");$("#authModal").classList.remove("open")};
-async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание выхода серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),"kodik/list?sort=updated_at&limit=100");apiFull(hp.st.path).then(d=>{if(my===req)hp.start(d)}).catch(()=>{});
+async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),"kodik/list?sort=updated_at&limit=100");apiFull(hp.st.path).then(d=>{if(my===req)hp.start(d)}).catch(()=>{});
 const hide=id=>$("#"+id)&&($("#"+id).style.display="none"),ok=()=>my===req;
 const done=(id,items,mk)=>{if(!ok())return;if(!items?.length)return hide(id);fill($("#"+id+"-c"),items,mk)};
 try{const pop=await api("kodik/list?sort=shikimori_rating&limit=24");if(!ok())return;buildHero(pop);done("r-pop",pop.slice(0,14),card)}
@@ -306,15 +311,15 @@ async function go(v,g=""){view=v;genre=g;const my=++req;q.value="";setActive(v,g
 if(location.pathname!=="/")history.pushState(null,"","/");document.title=DEFTITLE;$("meta[name=description]").content=DEFDESC;hit("/"+(v==="home"?"":"#"+v));
 if(v==="comments"){show(["#comments"]);scrollTo(0,0);return}
 if(v==="home"){show(["#home"]);scrollTo(0,0);loadHome(my);return}
-show(["#list"]);scrollTo(0,0);$("#more").style.display="none";$("#fb").style.display=v==="catalog"?"flex":"none";
+show(["#list"]);scrollTo(0,0);$("#more").style.display="none";$("#fb").style.display=v==="catalog"?"flex":"none";$("#ftabs").style.display=v==="fav"||v==="hist"?"flex":"none";
 const T={catalog:g||"Каталог аниме",top:"Топ аниме по рейтингу",season:"Сезон "+Y,schedule:"Расписание выхода серий",fav:"Избранное",hist:"История просмотров"};
 $("#lt").textContent=T[v];grid.className=v==="schedule"?"sgrid":"grid";
-if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто — открой аниме и нажми «В избранное»":"Ты ещё ничего не смотрел"}</div>`;return}
+if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто. Открой аниме и нажми «В избранное»":"Ты ещё ничего не смотрел"}<br><br><button class="btn p" data-v="catalog">Открыть каталог</button></div>`;return}
 grid.innerHTML=skel(12).replace(/class="skel"/g,'class="skel" style="flex:none"');
 const P={catalog:`kodik/list?sort=${sort}&limit=100${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
 try{const d=await apiFull(P[v]);if(my!==req)return;const items=d.results||[];
 if(v==="schedule")fill(grid,items,sch);else{cp.st.path=P[v];cp.start(d)}
-if(!grid.children.length)grid.innerHTML='<div class="empty">Ничего не найдено</div>'}
+if(!grid.children.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}
 catch(e){if(my!==req)return;grid.className="grid";grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
 const IOM="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target._more)e.target._more()}),{rootMargin:"900px"}):null;
 function pager(gridEl,btn,path){const st={path,next:null,keys:new Set(),busy:false,empty:0};
@@ -326,11 +331,13 @@ st.busy=false;btn.textContent="Показать ещё";btn.style.display=st.nex
 btn._more=more;btn.onclick=more;if(IOM)IOM.observe(btn);
 return{st,more,start(d){st.next=d.next;st.keys=new Set();st.empty=0;gridEl.innerHTML="";add(d.results||[]);rewatch()}}}
 const cp=pager(grid,$("#more"),"");
-async function search(){const v=q.value.trim();if(!v)return go("home");shAdd(v);$("#sdrop").style.display="none";view="catalog";show(["#list"]);$("#more").style.display="none";$("#fb").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
-try{const r=await api("kodik/search?title="+encodeURIComponent(v));fill(grid,r,card);if(!r.length)grid.innerHTML='<div class="empty">Ничего не найдено</div>'}catch(e){grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
+async function search(){const v=q.value.trim();if(!v)return go("home");shAdd(v);$("#sdrop").style.display="none";view="catalog";show(["#list"]);$("#more").style.display="none";$("#fb").style.display="none";$("#ftabs").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
+try{const r=await api("kodik/search?title="+encodeURIComponent(v));fill(grid,r,card);if(!r.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}catch(e){grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
 q.addEventListener("keydown",e=>{if(e.key==="Enter"){search();q.blur()}});
 
 // ---------- карточка аниме
+const favHas=x=>LS("fav",[]).some(f=>f.key===x.key);
+function favToggle(x){let f=LS("fav",[]);f=favHas(x)?f.filter(i=>i.key!==x.key):[slim(x),...f];SV("fav",f);pushData()}
 const slim=x=>({key:x.key,sid:x.sid,title:x.title,poster:x.poster,rating:x.rating,genres:x.genres,year:x.year,kind:x.kind,status:x.status});
 const inFav=x=>LS("fav",[]).some(f=>f.key===x.key);
 function favUI(){const on=inFav(current);$("#favbtn").innerHTML=`<svg class="i${on?" f":""}"><use href="#i-star"/></svg> ${on?"В избранном":"В избранное"}`;$("#favbtn").classList.toggle("on",on)}
@@ -377,7 +384,7 @@ $("#dgenres").innerHTML=GENRES.map(g=>`<button class="chip" data-g="${g}">${g}</
 $$("#gc .chip,#dgenres .chip").forEach(c=>c.onclick=()=>go("catalog",c.dataset.g));
 for(let y=Y+1;y>=2000;y--)$("#ys").insertAdjacentHTML("beforeend",`<option>${y}</option>`);
 $("#ss").value=sort;$("#ss").onchange=e=>{sort=e.target.value;go("catalog",genre)};$("#ks").onchange=e=>{kind=e.target.value;go("catalog",genre)};$("#st").onchange=e=>{status=e.target.value;go("catalog",genre)};$("#ys").onchange=e=>{year=e.target.value;go("catalog",genre)};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b&&!b.dataset.g)go(b.dataset.v)});
+document.addEventListener("click",e=>{const sc=e.target.closest("[data-sc]");if(sc){const s=$("#"+sc.dataset.t);s.scrollBy({left:sc.dataset.sc*s.clientWidth*.85,behavior:"smooth"});return}const b=e.target.closest("[data-v]");if(b&&!b.dataset.g)go(b.dataset.v)});
 $("#brand").onclick=e=>{e.preventDefault();go("home")};$("#bmenu").onclick=()=>$("#drawer").classList.add("open");$("#dov").onclick=closeDrawer;
 const applyTheme=t=>{document.documentElement.dataset.theme=t;$("#theme").innerHTML=`<svg class="i"><use href="#i-${t==="light"?"sun":"moon"}"/></svg>`;document.querySelector("meta[name=theme-color]").content=t==="light"?"#ffffff":"#07090d"};
 applyTheme(document.documentElement.dataset.theme||"dark");
@@ -397,9 +404,9 @@ if(e.target.closest("[data-clear]")){SV(SH,[]);shRender();return}const it=e.targ
 
 // ---------- аккаунты
 let me=null,authOn=false,amode="login",pt;
-function renderAuth(){["#loginBtn","#loginBtn2"].forEach(s=>{const b=$(s);if(!b)return;b.style.display=authOn?"":"none";b.innerHTML=`<svg class="i"><use href="#i-user"/></svg><span>${me?esc(me.username):"Войти"}</span>`})}
+function renderAuth(){["#loginBtn","#loginBtn2"].forEach(s=>{const b=$(s);if(!b)return;b.style.display=authOn?"":"none";b.setAttribute("aria-label",me?"Аккаунт: "+me.username:"Войти или зарегистрироваться");b.innerHTML=`<svg class="i"><use href="#i-user"/></svg><span>${me?esc(me.username):"Войти"}</span>`})}
 function setMode(m){amode=m;$$("#aform [data-m]").forEach(c=>c.classList.toggle("active",c.dataset.m===m));$("#atitle").textContent=m==="reg"?"Регистрация":"Вход";$("#asub").textContent=m==="reg"?"Создать аккаунт":"Войти";$("#ap2").style.display=m==="reg"?"":"none";$("#ap").autocomplete=m==="reg"?"new-password":"current-password";$("#aerr").textContent=""}
-function openAuth(){closeDrawer();$("#aform").style.display=me?"none":"";$("#aprof").style.display=me?"":"none";if(me)$("#aname").textContent=me.username;else setMode(amode);$("#authModal").classList.add("open")}
+function openAuth(){closeDrawer();$("#aform").style.display=me?"none":"";$("#aprof").style.display=me?"":"none";if(me)$("#aname").textContent=me.username;else setMode(amode);$("#authModal").classList.add("open");setTimeout(()=>(me?$("#alogout"):$("#au")).focus(),60)}
 const closeAuth=()=>$("#authModal").classList.remove("open");
 async function submitAuth(){const u=$("#au").value.trim(),p=$("#ap").value,err=m=>{$("#aerr").textContent=m};
 if(!u||!p)return err("Введите имя и пароль");if(amode==="reg"&&p!==$("#ap2").value)return err("Пароли не совпадают");
@@ -417,6 +424,7 @@ $$("#aform [data-m]").forEach(c=>c.onclick=()=>setMode(c.dataset.m));$("#asub").
 ["#au","#ap","#ap2"].forEach(s=>$(s).addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth()}));
 
 intro();authInit();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeAuth()}});
 // ---------- старт
 function route(){const m=location.pathname.match(/^\/anime\/(\d+)/);if(m)openAnime({sid:m[1],key:m[1],title:""});else go("home")}
 addEventListener("popstate",route);

@@ -77,8 +77,8 @@ function group(results) {
       key, sid: r.shikimori_id || md.shikimori_id || null,
       title: md.anime_title || md.title || r.title,
       poster: md.poster_url || md.anime_poster_url || "",
-      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind, status: md.anime_status, kp: r.kinopoisk_id || md.kinopoisk_id || "", imdb: r.imdb_id || md.imdb_id || "", orig: r.title_orig || "",
-      rating: md.shikimori_rating || md.kinopoisk_rating || "",
+      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind || (r.type === "foreign-serial" ? "drama" : r.type === "foreign-movie" ? "dramamovie" : ""), status: md.anime_status, kid: r.id, kp: r.kinopoisk_id || md.kinopoisk_id || "", imdb: r.imdb_id || md.imdb_id || "", orig: r.title_orig || "",
+      rating: md.shikimori_rating || md.kinopoisk_rating || md.imdb_rating || "",
       genres: md.anime_genres || md.genres || [],
       year: r.year, quality: r.quality, description: md.anime_description || md.description || "",
       updated_at: r.updated_at, last_episode: r.last_episode, variants: [variant],
@@ -96,8 +96,10 @@ app.get("/api/kodik/list", async (req, res) => {
   try {
     const q = req.query;
     const d = await kodik("list", {
-      ...LIST, sort: q.sort || "shikimori_rating", limit: Math.min(+q.limit || 24, 100), year: q.year,
-      anime_genres: q.genre, anime_status: q.status, anime_kind: q.kind, next: q.next,
+      ...LIST, sort: q.sort || "shikimori_rating", limit: Math.min(+q.limit || 24, 100), year: q.year, next: q.next,
+      ...(q.drama
+        ? { types: "foreign-serial,foreign-movie", has_field: "mdl_id" }
+        : { anime_genres: q.genre, anime_status: q.status, anime_kind: q.kind }),
     });
     let next = null;
     try { next = d.next_page ? new URL(d.next_page).searchParams.get("next") : null; } catch {}
@@ -106,8 +108,8 @@ app.get("/api/kodik/list", async (req, res) => {
 });
 
 app.get("/api/kodik/search", wrap(async (q) => {
-  const p = { types: "anime,anime-serial", with_episodes: "true", limit: 50 };
-  if (q.shikimori_id) p.shikimori_id = q.shikimori_id; else p.title = q.title || "";
+  const p = { types: q.drama ? "foreign-serial,foreign-movie" : "anime,anime-serial", with_episodes: "true", limit: 50 };
+  if (q.id) { p.id = q.id; delete p.types; } else if (q.shikimori_id) p.shikimori_id = q.shikimori_id; else p.title = q.title || "";
   const d = await kodik("search", p);
   return group(d.results);
 }));
@@ -366,7 +368,7 @@ app.post("/api/auth/logout", (req, res) => { res.clearCookie("na_session", { pat
 const cut = (v, n) => String(v ?? "").slice(0, n);
 const cleanList = (a, max) => (Array.isArray(a) ? a.slice(0, max).map((x) => ({
   key: cut(x?.key, 40), sid: x?.sid ? cut(x.sid, 12) : null, title: cut(x?.title, 200), poster: cut(x?.poster, 400), rating: cut(x?.rating, 6),
-  genres: Array.isArray(x?.genres) ? x.genres.slice(0, 4).map((g) => cut(g, 30)) : [], year: Number(x?.year) || null, kind: cut(x?.kind, 12), status: cut(x?.status, 12),
+  genres: Array.isArray(x?.genres) ? x.genres.slice(0, 4).map((g) => cut(g, 30)) : [], year: Number(x?.year) || null, kind: cut(x?.kind, 12), status: cut(x?.status, 12), kid: cut(x?.kid, 30),
 })).filter((x) => x.key && x.title) : []);
 app.get("/api/user/data", guard, needUser, async (req, res) => {
   try { const r = await DB.query("select fav, hist from users where id=$1", [req.uid]); res.json(r.rows[0] || { fav: [], hist: [] }); }
